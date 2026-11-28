@@ -592,3 +592,5 @@ body.flow .sheet .sheet-motif.has-media { width: 120px; height: 96px; top: 20px;
 .sheet .gallery :is(a, .g):has(img[src*="/sticker-"]):nth-child(7n+5) { --tilt: -7deg; }
 .sheet .gallery :is(a, .g):has(img[src*="/sticker-"]):nth-child(7n+6) { --tilt: 3deg; }
 .sheet .gallery :is(a, .g):has(img[src*="/sticker-"]):nth-child(7n+7) { --tilt: -3.5deg; }
+/* in development badge: roomier circle so DEVELOPMENT sits inside the ring */
+.dev-badge { width: 112px; height: 112px; font-size: 11px; letter-spacing: .02em; padding: 0 10px; box-sizing: border-box; }
