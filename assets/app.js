@@ -299,7 +299,7 @@ class Flow {
     this.dragging = false;
     cat.addEventListener('pointerdown', (e) => this.grab(e));
   }
-  metrics() { return FLOW ? { size: 22, lh: 30, rx: 56, ry: 50 } : { size: 30, lh: 40, rx: 88, ry: 78 }; }
+  metrics() { return FLOW ? { size: 22, lh: PLAIN ? 36 : 30, rx: 56, ry: 50 } : { size: 30, lh: PLAIN ? 52 : 40, rx: 88, ry: 78 }; }
   prepared(size) {
     const font = `400 ${size}px "Instrument Serif"`;
     return this.cache[size] || (this.cache[size] = prepareWithSegments(this.text, font));

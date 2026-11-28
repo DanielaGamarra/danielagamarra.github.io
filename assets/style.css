@@ -594,3 +594,25 @@ body.flow .sheet .sheet-motif.has-media { width: 120px; height: 96px; top: 20px;
 .sheet .gallery :is(a, .g):has(img[src*="/sticker-"]):nth-child(7n+7) { --tilt: -3.5deg; }
 /* in development badge: roomier circle so DEVELOPMENT sits inside the ring */
 .dev-badge { width: 112px; height: 112px; font-size: 11px; letter-spacing: .02em; padding: 0 10px; box-sizing: border-box; }
+/* manga version index: louder label, and "at my table" gets a spinning star, sparkle and shimmer */
+.plain .tabs::before { color: var(--lime); font-size: 13px; }
+.plain .tab[data-go="table"] { position: relative; overflow: visible; border-color: #1f5bff; box-shadow: -4px 4px 0 #0b0a08, 0 0 14px rgba(31,91,255,.55);
+  background-image: linear-gradient(110deg, transparent 38%, rgba(255,255,255,.22) 50%, transparent 62%); background-size: 260% 100%; background-repeat: no-repeat; animation: table-shine 3.4s ease-in-out infinite; }
+.plain .tab[data-go="table"]::after { content: '★'; position: absolute; top: -15px; left: -13px; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;
+  background: #1f5bff; color: #ffe14d; font-size: 19px; line-height: 1; box-shadow: 2px 2px 0 #0b0a08, 0 0 0 2px #fff; animation: table-star 3s linear infinite; }
+.plain .tab[data-go="table"]::before { content: '✦'; position: absolute; bottom: -9px; left: 28px; color: #ffe14d; font-size: 15px; text-shadow: 0 0 6px #ffe14d; animation: table-twinkle 1.6s ease-in-out infinite; pointer-events: none; }
+@keyframes table-shine { 0%, 55% { background-position: 130% 0; } 100% { background-position: -30% 0; } }
+@keyframes table-star { 0% { transform: rotate(0) scale(1); } 25% { transform: rotate(90deg) scale(1.18); } 50% { transform: rotate(180deg) scale(1); } 75% { transform: rotate(270deg) scale(1.18); } 100% { transform: rotate(360deg) scale(1); } }
+@keyframes table-twinkle { 0%, 100% { opacity: .2; transform: scale(.6) rotate(0); } 50% { opacity: 1; transform: scale(1.15) rotate(45deg); } }
+@media (prefers-reduced-motion: reduce) { .plain .tab[data-go="table"], .plain .tab[data-go="table"]::after, .plain .tab[data-go="table"]::before { animation: none; } }
+/* manga version cover: more air between blocks, and the art strip pieces tilted like pinned prints */
+.plain .cover-art { margin: 44px 0 56px; gap: 30px; }
+.plain .cover-art button { transition: transform .25s ease; }
+.plain .cover-art button:nth-child(1) { transform: rotate(-2deg); }
+.plain .cover-art button:nth-child(2) { transform: rotate(1.6deg) translateY(6px); }
+.plain .cover-art button:nth-child(3) { transform: rotate(-1.2deg) translateY(-4px); }
+.plain .cover-art button:nth-child(4) { transform: rotate(2.2deg) translateY(4px); }
+.plain .cover-art button:hover { transform: rotate(0) scale(1.03); }
+.plain .cover-cta { margin-top: 48px; }
+.plain .stats { margin-top: 64px; }
+@media (max-width: 760px) { .plain .cover-art { margin: 30px 0 38px; gap: 18px; } .plain .cover-cta { margin-top: 34px; } .plain .stats { margin-top: 44px; } }
