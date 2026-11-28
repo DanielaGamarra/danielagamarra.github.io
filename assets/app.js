@@ -31,10 +31,12 @@ const FAIR_TXT = 'for sale at fairs'; // the tag on things Daga sells at her fai
 const pubLine = (x) => [x.format, x.publisher, x.role, x.isbn && 'ISBN ' + x.isbn, x.fair && FAIR_TXT].filter(Boolean).join(' · ');
 const PUB_TYPES = [['editorial', 'editorial publications 📚'], ['self', 'self publications ✍'], ['art', 'art 🎨'], ['prints', 'prints 🖼']];
 const pubGroups = () => PUB_TYPES.map(([k, label]) => [label, C.publications.filter((x) => (x.type || 'editorial') === k)]).filter(([, l]) => l.length);
+// manga version: section headings without emoji
+const noEmoji = (t) => PLAIN ? t.replace(/\s*[\u{1F300}-\u{1FAFF}\u2600-\u27BF\u2B50\u2726\uFE0F]+/gu, '') : t;
 const pubYear = (x) => x.year || (x.forthcoming ? 'soon' : '····');
 function pubList() {
   const li = (x) => `<li><span class="y">${esc(pubYear(x))}</span><span><span class="t">${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a>` : esc(x.title)}</span><span class="b">${x.forthcoming ? 'forthcoming · ' : ''}${esc(pubLine(x))}</span></span></li>`;
-  return pubGroups().map(([label, l]) => `<div class="sub">${label}</div><ul class="list">${l.map(li).join('')}</ul>`).join('');
+  return pubGroups().map(([label, l]) => `<div class="sub">${noEmoji(label)}</div><ul class="list">${l.map(li).join('')}</ul>`).join('');
 }
 
 const NS = 'http://www.w3.org/2000/svg';
@@ -579,13 +581,13 @@ function buildPage(p) {
     _/_______\\_
    /___________\\</pre>
       ${pubList()}
-      <div class="sub">awards ${'✦'}</div>
+      <div class="sub">${noEmoji('awards ✦')}</div>
       <ul class="list">${C.awards.map((a) => `<li><span class="y">${esc(a.year || '★')}</span><span><span class="t">${esc(a.title)}</span><span class="b">${esc(a.by)}</span></span></li>`).join('')}</ul>
-      <div class="sub">talks I gave 🎤</div>
+      <div class="sub">${noEmoji('talks I gave 🎤')}</div>
       <ul class="list">${C.talks.map((t) => t.title
         ? `<li${t.thumb ? ' class="talk"' : ''}><span class="y">${esc(t.year)}</span><span>${t.thumb ? `<a class="talk-thumb" href="${esc(t.url || '#')}" target="_blank" rel="noopener" aria-label="Watch: ${esc(t.title)}"><img src="${esc(t.thumb)}" alt="" loading="lazy"><b aria-hidden="true">▶</b></a>` : ''}<span class="t">${t.url ? `<a href="${esc(t.url)}" target="_blank" rel="noopener">${esc(t.title)}</a>` : esc(t.title)}</span><span class="b">${esc(t.where)}</span></span></li>`
         : `<li><span class="y">····</span><span class="todo">${esc(t.todo)}</span></li>`).join('')}</ul>
-      ${C.press && C.press.length ? `<div class="sub">featured in 📰</div>
+      ${C.press && C.press.length ? `<div class="sub">${noEmoji('featured in 📰')}</div>
       <ul class="list">${C.press.map((x) => `<li><span class="y">${esc(x.year)}</span><span><span class="t"><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a></span><span class="b">${esc(x.outlet)}${x.project && C.projects.find((q) => q.id === x.project) ? ` · ${esc(C.projects.find((q) => q.id === x.project).title)}` : ''}</span></span></li>`).join('')}</ul>` : ''}`;
     el.append(doodle('hands', { x: W - 150, y: 40, w: 90, rot: 8 }), doodle('star', { x: 40, y: 34, w: 30, rot: 12, cls: 'red' }));
   } else if (p.id === 'about') {
