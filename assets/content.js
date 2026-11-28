@@ -441,7 +441,7 @@ export const projects = [
     id: 'mod', page: 'comics', featured: true,
     title: 'MOD · Machine of Dreams',
     kind: 'My own webtoon IP · hand-drawn, no AI',
-    role: 'Writer & main comic artist',
+    role: 'Writer & comic artist',
     year: 'ongoing',
     motif: '🧠',
     img: 'assets/img/mod-machine-of-dreams.jpg', pos: '50% 30%',
@@ -456,7 +456,7 @@ export const projects = [
       },
       {
         h: 'Making it',
-        text: 'I did the character and environment design. A short timeline pushed me to experiment more with transitions and new ways to weave panels into the storytelling. I designed and painted the covers for all three chapters. Two more artists lettered the script into the speech bubbles and added sound effects. Finally, I worked with the editor to produce a printed version of the comic.',
+        text: 'I did the character and environment design. A short timeline pushed me to experiment more with transitions and new ways to weave panels into the storytelling. I designed and painted the covers for all three chapters. Finally, I worked with the editor to produce a printed version of the comic.',
       },
     ],
   },
