@@ -525,3 +525,12 @@ body.flow .sheet .sheet-motif.has-media { width: 120px; height: 96px; top: 20px;
 /* MOD phone pages: two per row so the panels read */
 .sheet .gallery:has(img[src*="mod-phones"]) { grid-template-columns: repeat(2, 1fr); }
 @media (max-width: 560px) { .sheet .gallery:has(img[src*="mod-phones"]) { grid-template-columns: 1fr; } }
+/* manga version: a clearer page index (bigger, labelled, names always visible on wide screens) */
+.plain .tabs { gap: 8px; }
+.plain .tabs::before { content: 'index'; align-self: flex-end; margin: 0 14px 2px 0; font: 700 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--pencil); }
+.plain .tab { padding: 9px 18px 9px 12px; box-shadow: -4px 4px 0 #0b0a08; transform: translateX(calc(100% - 50px)); }
+.plain .tab b { width: 26px; font-size: 14px; }
+.plain .tab span { font-size: 20px; }
+.plain .tab:hover, .plain .tab.on { transform: translateX(0); }
+.plain .tab:hover:not(.on) { border-color: var(--lime); }
+@media (min-width: 760px) { .plain .tab { transform: translateX(0); } }
