@@ -529,7 +529,7 @@ function buildCover() {
     <div class="cover-cta">
       ${C.pages.some((x) => x.id === 'films') ? `<a class="cta dark" href="#films" data-go="films">▶ watch</a>` : `<a class="cta dark" href="#${esc(C.pages[0].id)}" data-go="${esc(C.pages[0].id)}">▶ see the work</a>`}
       <a class="cta" href="#about" data-go="about">contact ✉</a>
-      ${PLAIN ? '' : '<a class="cta" href="#cv" data-cv>read it as a CV</a>'}
+      ${PLAIN ? '<span class="cta-hint">or pick any page in the index <b aria-hidden="true">→</b></span>' : '<a class="cta" href="#cv" data-cv>read it as a CV</a>'}
     </div>
     <div class="stats">${C.site.stats.map((s) => `<div class="stat"><b>${esc(s.n)}</b><span>${esc(s.label)}</span></div>`).join('')}</div>`;
   el.append(
@@ -539,6 +539,13 @@ function buildCover() {
     doodle('planet', { x: 980, y: 140, w: 90, rot: -12 }),
     scribble('← flip the pages', { x: 1012, y: 250, rot: 5, color: 'var(--red)' }),
   );
+  // manga version: pointing at "see the work" (or the hint) lights up its tab in the index
+  if (PLAIN) {
+    const first = $('.cover-cta .cta.dark', body), hint = $('.cta-hint', body);
+    const peek = (on) => { const t = $(`.tab[data-go="${first.dataset.go}"]`); if (t) t.classList.toggle('peek', on); $$('.tab').forEach((x) => x.classList.toggle('peek-all', on && hint && hint.matches(':hover'))); };
+    [first, hint].forEach((el) => el && ['mouseenter', 'focus'].forEach((ev) => el.addEventListener(ev, () => peek(true))));
+    [first, hint].forEach((el) => el && ['mouseleave', 'blur'].forEach((ev) => el.addEventListener(ev, () => peek(false))));
+  }
   $$('.cover-art [data-open]', body).forEach((b) => b.addEventListener('click', () => { if (!dragMoved) openSheet(C.projects.find((p) => p.id === b.dataset.open)); }));
   heroAscii = new Ascii($('.ascii-name', body), {
     font: 8, mode: 'alpha', noise: 0.03, radius: 90, push: 26, seed: 'daga', always: true, glitch: true,

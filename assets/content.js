@@ -688,7 +688,7 @@ export const lenses = {
     about: "Daniela Gamarra (DAGA) is a queer Peruvian comic artist and mangaka based in Toronto, drawing manga, comics, webtoons, illustration and personal art for more than ten years. She penciled and art-directed Rosa Cuchillo (Penguin Random House, 2021), the manga adaptation of Óscar Colchado's novel, and drew chapter 3 of Mario. El universo Vargas Llosa (Penguin Random House, 2019), a finalist for Best illustrated book or comic at Peru's Premios Luces. She writes and draws MOD · Machine of Dreams, her own webtoon about dreams, quantum computers and string theory, with long panels that read as optical illusions, and DISTORTION, a manga about a girl reborn again and again. A Peruvian government award winner for creators of original IP, she studied Art & Graphic Design at PUCP, graduating first of her class, and did a master's degree in Digital Media at UBC.",
     stats: [
       { n: '10+', label: 'years drawing for a living' },
-      { n: '2', label: 'graphic novels with Penguin Random House' },
+      { n: '2', label: 'graphic novels with Penguin Random House' }, { n: '5', label: 'self publications of my own stories' },
       { n: '50k + 10k', label: 'on TikTok + Instagram' },
     ],
     pages: [['editorial', [1, 0]], ['comics', [2, 0]], ['table', [1, 1]], ['awards', [0, 1]], ['about', [-1, 0]]],

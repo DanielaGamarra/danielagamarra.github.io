@@ -534,3 +534,15 @@ body.flow .sheet .sheet-motif.has-media { width: 120px; height: 96px; top: 20px;
 .plain .tab:hover, .plain .tab.on { transform: translateX(0); }
 .plain .tab:hover:not(.on) { border-color: var(--lime); }
 @media (min-width: 760px) { .plain .tab { transform: translateX(0); } }
+/* manga version: a bigger "see the work", tied to the page index */
+.plain .cover-cta { align-items: center; flex-wrap: wrap; gap: 14px; }
+.plain .cover-cta .cta.dark { font-size: 21px; padding: 18px 34px; box-shadow: 6px 6px 0 #0b0a08; }
+.plain .cover-cta .cta.dark:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 #0b0a08; }
+.plain .cta-hint { font: 700 23px var(--hand); color: var(--lime); display: inline-flex; align-items: center; gap: 8px; cursor: default; }
+.plain .cta-hint b { font-family: var(--mono); font-size: 26px; animation: hint-nudge 1.4s ease-in-out infinite; }
+@keyframes hint-nudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(6px); } }
+@media (prefers-reduced-motion: reduce) { .plain .cta-hint b { animation: none; } }
+.plain .tab.peek, .plain .tab.peek-all { transform: translateX(0); border-color: var(--lime); box-shadow: -4px 4px 0 #0b0a08, 0 0 0 3px var(--lime); }
+/* manga version: stats sit closer together, labels on tighter lines */
+.plain .stats { gap: 10px 22px; }
+.plain .stat span { display: block; margin-top: 6px; line-height: 1.05; max-width: 23ch; }
