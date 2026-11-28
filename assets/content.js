@@ -713,7 +713,7 @@ export const lenses = {
         blurb: 'Prints of my original artwork.',
         sections: [{ h: 'The prints', gallery: ['assets/img/table/print-dream-head.jpg', 'assets/img/table/print-striped-figure.jpg', 'assets/img/table/print-bird-head.jpg', 'assets/img/table/print-blue-field.jpg', 'assets/img/table/print-ink-girl.jpg', 'assets/img/table/print-magic-within.jpg', 'assets/img/table/print-floating-islands.jpg', 'assets/img/table/print-red-blue.jpg'] }] },
       { id: 'stickers', page: 'table', title: 'Stickers', kind: 'die-cut stickers · coming 2027', role: 'Artist', motif: '⭐', fair: true,
-        img: 'assets/img/table/stickers.jpg',
+        img: 'assets/img/table/stickers-pile.jpg',
         tagline: '5 to 8 cm, die-cut',
         blurb: 'Vinyl stickers of my original characters and art.',
         sections: [{ h: 'The set', gallery: ['assets/img/table/sticker-purple-goblin.png', 'assets/img/table/sticker-blue-figure.png', 'assets/img/table/sticker-smiley-scream.png', 'assets/img/table/sticker-knife-cosmos.png', 'assets/img/table/sticker-magic-within.png', 'assets/img/table/sticker-ink-girl.png', 'assets/img/table/sticker-mushroom-hat.png', 'assets/img/table/sticker-bird-head.png', 'assets/img/table/sticker-floating-islands.png'] }] },
