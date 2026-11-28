@@ -696,7 +696,7 @@ export const lenses = {
     projects: ['mod', 'rosa-cuchillo', 'mario-vargas-llosa', 'distortion', 'infinity-zine', 'loose-lines', 'art-prints', 'stickers', 'illus', 'short-comics', '24-hours-of-rain'],
     // only on this page: the things at her fair table (names as on the Pro Plaza merchandise list)
     extraProjects: [
-      { id: 'infinity-zine', play: 'try combinations now!', page: 'table', also: ['comics'], title: 'The Infinity Zine', kind: 'interchangeable story cards · coming 2027', role: 'Artist', motif: '♾', fair: true,
+      { id: 'infinity-zine', play: 'try combinations now!', page: 'table', also: ['comics'], title: 'The Infinity Zine', kind: 'interchangeable story cards · made in 2019', role: 'Artist', motif: '♾', fair: true,
         img: 'assets/img/table/infinity-zine-cards.jpg',
         tagline: '30 square cards, 5 × 5 in, in a sleeve or box · full layout 25 × 30 in',
         blurb: '30 connected original ink illustrations of my own creatures and worlds, as 30 interchangeable story cards. The cards connect on every side, so readers arrange them to create their own story. A full 5 × 6 layout alone has more than 10³² possible arrangements.',
