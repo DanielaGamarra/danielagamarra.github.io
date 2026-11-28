@@ -1381,7 +1381,8 @@ function initShuffle(root, p) {
   const board = $('.ig-board', box), out = $('.ig-n', box), odds = $('.ig-odds', box);
   let shape = 'square', step = 1, laid = [];
   const pick = (n) => { const a = cards.map((_, i) => i); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a.slice(0, n); };
-  const sci = (big) => { const t = big.toString(); return t.length < 7 ? Number(t).toLocaleString('en') : `${t[0]}.${t.slice(1, 3)} × 10<sup>${t.length - 1}</sup>`; };
+  const NAMES = ['', 'thousand', 'million', 'billion', 'trillion', 'quadrillion', 'quintillion', 'sextillion', 'septillion', 'octillion', 'nonillion', 'decillion'];
+  const sci = (big) => { const t = big.toString(); if (t.length < 7) return Number(t).toLocaleString('en'); const g = Math.floor((t.length - 1) / 3); return `about ${t.slice(0, t.length - g * 3)} ${NAMES[g]}`; };
   const ways = (n) => { let w = 1n; for (let i = 0; i < n; i++) w *= BigInt(cards.length - i); return w; };
   const cell = (i, k) => `<button type="button" class="ig-card" data-slot="${k}" style="--d:${k * 35}ms" aria-label="Card ${i + 1}, tap to swap"><img src="${esc(cards[i])}" alt="" draggable="false"></button>`;
   function deal() {
@@ -1392,7 +1393,7 @@ function initShuffle(root, p) {
     board.style.setProperty('--c', c); board.style.setProperty('--r', r);
     board.classList.remove('dealt'); void board.offsetWidth;
     board.innerHTML = laid.map(cell).join(''); board.classList.add('dealt');
-    odds.innerHTML = `This spread is one of <b>${sci(ways(n))}</b> possible ways to lay out ${n} of the ${cards.length} cards.`;
+    odds.innerHTML = `There are <b>${sci(ways(n))}</b> different ways to lay out ${n} of the ${cards.length} cards. This is one of them.`;
   }
   $$('.ig-shape', box).forEach((b) => b.addEventListener('click', () => {
     const cur = SHAPES[shape][step]; shape = b.dataset.shape;
