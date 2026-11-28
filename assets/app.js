@@ -550,7 +550,7 @@ function buildCover() {
   }
   $$('.cover-art [data-open]', body).forEach((b) => b.addEventListener('click', () => { if (!dragMoved) openSheet(C.projects.find((p) => p.id === b.dataset.open)); }));
   heroAscii = new Ascii($('.ascii-name', body), {
-    font: 8, mode: 'alpha', noise: 0.03, radius: 90, push: 26, seed: 'daga', always: true, glitch: true,
+    font: 8, mode: 'alpha', noise: PLAIN ? 0 : 0.03, radius: 90, push: 26, seed: 'daga', always: true, glitch: true,
     // Daga's logo mark in ASCII (drawn a few times, offset, to thicken the strokes)
     src: (g, w, h) => {
       if (!(LOGO.complete && LOGO.naturalWidth)) return;
@@ -1367,7 +1367,7 @@ function shuffleHtml(p, s) {
         <output class="ig-n" aria-live="polite"></output>
         <button type="button" class="ig-step" data-d="1" aria-label="More cards">+</button>
       </div>
-      <button type="button" class="ig-go">shuffle ♾</button>
+      <button type="button" class="ig-go">shuffle</button>
     </div>
     <div class="ig-board" aria-label="A random spread of Infinity Zine cards"></div>
     <p class="ig-odds"></p>
