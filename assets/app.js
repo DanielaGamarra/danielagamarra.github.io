@@ -423,7 +423,7 @@ const studioBadge = (p) => isIndaga(p) ? '<span class="studio-badge" title="Made
 const tagsHtml = (p) => p.tags ? `<div class="tags">${p.tags.map((t) => `<span>${esc(t)}</span>`).join('')}</div>` : '';
 // fair: true = an orange price tag on the image's top right
 const thumbOf = (src) => (LENS && LENS.thumbs && src) ? 'assets/img/thumbs/' + src.split('/').pop() : src;
-const fairTag = (p) => p.fair ? `<span class="fair-tag-wrap"><span class="fair-tag">${FAIR_TXT}</span></span>` : '';
+const fairTag = (p) => (p.dev ? '<span class="dev-badge">in<br>development</span>' : '') + (p.fair ? `<span class="fair-tag-wrap"><span class="fair-tag">${FAIR_TXT}</span></span>` : '');
 function cardEl(p) {
   const el = document.createElement('article');
   el.className = 'card' + (p.featured ? ' featured' : '');

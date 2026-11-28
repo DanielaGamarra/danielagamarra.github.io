@@ -727,7 +727,7 @@ export const lenses = {
           { h: 'I remember (2019)', gallery: ['assets/img/comics/short/i-remember-01.jpg', 'assets/img/comics/short/i-remember-02.jpg', 'assets/img/comics/short/i-remember-03.jpg', 'assets/img/comics/short/i-remember-04.jpg', 'assets/img/comics/short/i-remember-05.jpg'] },
           { h: 'Mask (2017)', text: 'In Spanish: \u201cNo tengo nada que ponerme\u2026\u201d In English: \u201cI have nothing to wear\u2026\u201d', gallery: ['assets/img/comics/short/mask-01.jpg'] },
         ] },
-      { id: '24-hours-of-rain', page: 'comics', title: '24 Hours of Rain', kind: 'illustrated book · work in progress', role: 'Writer & artist', motif: '☔',
+      { id: '24-hours-of-rain', page: 'comics', dev: true, title: '24 Hours of Rain', kind: 'illustrated book · work in progress', role: 'Writer & artist', motif: '☔',
         img: 'assets/img/table/24hor-sketches.jpg',
         tagline: 'Work in progress: first sketches for the 13 chapters',
         blurb: 'My next illustrated book, now in the middle of conceptualization and writing: one rainy day told in 13 chapters about mirrors and the people we see in them.',
