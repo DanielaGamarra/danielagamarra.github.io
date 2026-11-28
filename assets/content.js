@@ -441,7 +441,7 @@ export const projects = [
     id: 'mod', page: 'comics', featured: true,
     title: 'MOD · Machine of Dreams',
     kind: 'My own webtoon IP · hand-drawn, no AI',
-    role: 'Writer, main comic artist & art manager',
+    role: 'Writer & main comic artist',
     year: 'ongoing',
     motif: '🧠',
     img: 'assets/img/mod-machine-of-dreams.jpg', pos: '50% 30%',
@@ -456,7 +456,7 @@ export const projects = [
       },
       {
         h: 'Making it',
-        text: 'I did the character and environment design. A short timeline pushed me to experiment more with transitions and new ways to weave panels into the storytelling. I designed and painted the covers for all three chapters and took on the role of Art Manager, organizing two more artists who lettered the script into the speech bubbles and added sound effects. Finally, I worked with the editor to produce a printed version of the comic.',
+        text: 'I did the character and environment design. A short timeline pushed me to experiment more with transitions and new ways to weave panels into the storytelling. I designed and painted the covers for all three chapters. Two more artists lettered the script into the speech bubbles and added sound effects. Finally, I worked with the editor to produce a printed version of the comic.',
       },
     ],
   },
@@ -603,7 +603,7 @@ export const publications = [
   { type: 'self', format: 'interchangeable story cards, print', year: '2027', forthcoming: true, fair: true, title: 'The Infinity Zine', role: '30 connected ink illustrations: readers arrange the cards to build their own story · 5 × 5 in cards, full layout 25 × 30 in' },
   { type: 'self', format: 'sketchbook zines, 3 volumes, digest 5.5 × 8.5 in', year: '2027', forthcoming: true, fair: true, title: 'Loose Lines', role: 'Artist' },
   { type: 'self', format: 'illustrated book, work in progress', forthcoming: true, title: '24 Hours of Rain', role: 'Writer & artist' },
-  { type: 'self', format: 'webcomic', year: 'online', title: 'MOD · Machine of Dreams, episodes 1:1 to 1:3', publisher: 'WEBTOON Canvas (Spanish)', role: 'Writer, comic artist & art manager', url: 'https://www.webtoons.com/es/canvas/mod-machine-of-dreams/list?title_no=521619' },
+  { type: 'self', format: 'webcomic', year: 'online', title: 'MOD · Machine of Dreams, episodes 1:1 to 1:3', publisher: 'WEBTOON Canvas (Spanish)', role: 'Writer & comic artist', url: 'https://www.webtoons.com/es/canvas/mod-machine-of-dreams/list?title_no=521619' },
 ];
 
 export const awards = [
