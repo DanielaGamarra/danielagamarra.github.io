@@ -1393,7 +1393,8 @@ function initShuffle(root, p) {
     board.style.setProperty('--c', c); board.style.setProperty('--r', r);
     board.classList.remove('dealt'); void board.offsetWidth;
     board.innerHTML = laid.map(cell).join(''); board.classList.add('dealt');
-    odds.innerHTML = `There are <b>${sci(ways(n))}</b> different ways to lay out ${n} of the ${cards.length} cards. This is one of them.`;
+    const huge = ways(n).toString().length > 15; // quadrillion and up
+    odds.innerHTML = `There are <b>${sci(ways(n))}</b>${huge ? ' <span class="ig-wow">(wait WHAT???? is this even a number??)</span>' : ''} different ways to lay out ${n} of the ${cards.length} cards. This is one of them.`;
   }
   $$('.ig-shape', box).forEach((b) => b.addEventListener('click', () => {
     const cur = SHAPES[shape][step]; shape = b.dataset.shape;
