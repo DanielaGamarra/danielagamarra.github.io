@@ -630,6 +630,7 @@ export const press = [
 // Talks you gave. Fill these in; empty ones show as a pencil note.
 export const talks = [
   { year: '2026', title: 'Hand-drawn AI animation: turning 3D AI animation into 2D hand-drawn frames with my own tools', where: 'BC + AI Film Club · Vancouver AI', url: 'https://www.youtube.com/watch?v=TUXn235_Btw&t=19s' },
+  { year: '2021', title: 'How to make a comic without knowing how to draw: comics workshop for teens', where: 'Antifilito Virtual 2021 · ANTIFIL, Lima (on Zoom, in Spanish)', url: 'https://www.youtube.com/watch?v=DgFh8o0wWbE' },
   { year: '2021', title: 'Rosa Cuchillo, the graphic novel: online book presentation with Óscar Colchado', where: 'Online presentation · PERÚ - Todas Las Sangres', url: 'https://www.youtube.com/watch?v=_xal_0b7Fyg' },
 ];
 
