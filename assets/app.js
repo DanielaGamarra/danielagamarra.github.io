@@ -583,7 +583,7 @@ function buildPage(p) {
       <ul class="list">${C.awards.map((a) => `<li><span class="y">${esc(a.year || '★')}</span><span><span class="t">${esc(a.title)}</span><span class="b">${esc(a.by)}</span></span></li>`).join('')}</ul>
       <div class="sub">talks I gave 🎤</div>
       <ul class="list">${C.talks.map((t) => t.title
-        ? `<li><span class="y">${esc(t.year)}</span><span><span class="t">${t.url ? `<a href="${esc(t.url)}" target="_blank" rel="noopener">${esc(t.title)}</a>` : esc(t.title)}</span><span class="b">${esc(t.where)}</span></span></li>`
+        ? `<li${t.thumb ? ' class="talk"' : ''}><span class="y">${esc(t.year)}</span><span>${t.thumb ? `<a class="talk-thumb" href="${esc(t.url || '#')}" target="_blank" rel="noopener" aria-label="Watch: ${esc(t.title)}"><img src="${esc(t.thumb)}" alt="" loading="lazy"><b aria-hidden="true">▶</b></a>` : ''}<span class="t">${t.url ? `<a href="${esc(t.url)}" target="_blank" rel="noopener">${esc(t.title)}</a>` : esc(t.title)}</span><span class="b">${esc(t.where)}</span></span></li>`
         : `<li><span class="y">····</span><span class="todo">${esc(t.todo)}</span></li>`).join('')}</ul>
       ${C.press && C.press.length ? `<div class="sub">featured in 📰</div>
       <ul class="list">${C.press.map((x) => `<li><span class="y">${esc(x.year)}</span><span><span class="t"><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a></span><span class="b">${esc(x.outlet)}${x.project && C.projects.find((q) => q.id === x.project) ? ` · ${esc(C.projects.find((q) => q.id === x.project).title)}` : ''}</span></span></li>`).join('')}</ul>` : ''}`;
