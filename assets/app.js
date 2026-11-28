@@ -435,7 +435,7 @@ function cardEl(p) {
   el.style.setProperty('--r', ((r() - 0.5) * 2.4).toFixed(2) + 'deg');
   el.style.transform = 'rotate(var(--r))';
   el.innerHTML = `
-    <div class="thumb"><canvas aria-hidden="true"></canvas>${p.img ? `<img src="${esc(thumbOf(p.img))}" alt="${esc(p.title)}" loading="lazy"${p.pos ? ` style="object-position:${esc(p.pos)}"` : ''}>` : ''}${studioBadge(p)}${fairTag(p)}</div>
+    <div class="thumb"><canvas aria-hidden="true"></canvas>${p.img ? `<img src="${esc(thumbOf(p.img))}" alt="${esc(p.title)}" loading="lazy"${p.pos ? ` style="object-position:${esc(p.pos)}"` : ''}>` : ''}${studioBadge(p)}${fairTag(p)}${p.play ? `<span class="play-badge">${esc(p.play)}</span>` : ''}</div>
     <div class="kind">${esc(p.kind)}${p.video ? ' · <b class="play">▶ watch</b>' : ''}</div>
     ${tagsHtml(p)}
     <h3>${esc(p.title)}</h3>
@@ -978,7 +978,7 @@ function openSheet(p) {
     <p>${esc(p.blurb)}</p>
     ${p.facts ? `<ul>${p.facts.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}
     ${p.team ? `<div class="press team"><b>team</b>${p.team.map((t) => `<span>${esc(t.name)} <small>${esc(t.role)}</small></span>`).join('')}</div>` : ''}
-    ${(p.sections || []).map((s) => `<section class="sec"><h3>${esc(s.h)}</h3>${s.text ? `<p>${esc(s.text)}</p>` : ''}${s.items ? `<ul class="insights">${s.items.map((t) => { const i = t.indexOf(' Action: '); return i < 0 ? `<li>${esc(t)}</li>` : `<li>${esc(t.slice(0, i))}<span class="act"><b>Action:</b> ${esc(t.slice(i + 9))}</span></li>`; }).join('')}</ul>` : ''}${s.loop ? loopSvg(s.loop) : ''}${s.flow ? flowHtml(s.flow) : ''}${s.gallery ? galleryHtml(s.gallery, p.title) : ''}${s.note ? `<p class="note">${esc(s.note)}</p>` : ''}</section>`).join('')}
+    ${(p.sections || []).map((s) => `<section class="sec"><h3>${esc(s.h)}</h3>${s.text ? `<p>${esc(s.text)}</p>` : ''}${s.items ? `<ul class="insights">${s.items.map((t) => { const i = t.indexOf(' Action: '); return i < 0 ? `<li>${esc(t)}</li>` : `<li>${esc(t.slice(0, i))}<span class="act"><b>Action:</b> ${esc(t.slice(i + 9))}</span></li>`; }).join('')}</ul>` : ''}${s.loop ? loopSvg(s.loop) : ''}${s.flow ? flowHtml(s.flow) : ''}${s.shuffle ? shuffleHtml(p, s) : ''}${s.gallery ? galleryHtml(s.gallery, p.title) : ''}${s.note ? `<p class="note">${esc(s.note)}</p>` : ''}</section>`).join('')}
     ${p.gallery ? galleryHtml(p.gallery, p.title) : ''}
     ${(C.press || []).some((x) => x.project === p.id) ? `<div class="press"><b>featured in</b>${C.press.filter((x) => x.project === p.id).map((x) => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.outlet)} ↗</a>`).join('')}</div>` : ''}
     ${p.links ? `<div class="links">${p.links.map((l) => `<a class="cta dark" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('')}</div>` : ''}
@@ -988,6 +988,7 @@ function openSheet(p) {
     sheetAscii = makeThumb($('canvas', sheet), { ...p, img: null }, { font: 9, radius: 70, push: 20 });
     sheetAscii.always = true; requestAnimationFrame(() => { sheetAscii.resize(); animators.add(sheetAscii); });
   }
+  initShuffle(sheet, p);
   $('.close', sheet).addEventListener('click', closeSheet);
   $('.close', sheet).focus();
   history.replaceState(null, '', here('#' + p.id));
@@ -1344,3 +1345,71 @@ async function boot() {
   });
 }
 boot();
+
+// The Infinity Zine game: pick a shape and a number of cards, then shuffle a random spread.
+// Every card joins its neighbours on all sides, so any spread works.
+const SHAPES = {
+  square: [[2, 2], [3, 3], [4, 4], [5, 5]],
+  horizontal: [[2, 1], [3, 2], [4, 2], [4, 3], [5, 3], [5, 4], [6, 4], [6, 5]],
+  vertical: [[1, 2], [2, 3], [2, 4], [3, 4], [3, 5], [4, 5], [4, 6], [5, 6]],
+};
+function shuffleCards(p, s) {
+  const src = (p.sections || []).find((x) => x !== s && x.gallery);
+  return src ? src.gallery.map((u) => s.thumbs ? s.thumbs + u.split('/').pop() : u) : [];
+}
+function shuffleHtml(p, s) {
+  const btn = (k) => `<button type="button" class="ig-shape${k === 'square' ? ' on' : ''}" data-shape="${k}" aria-pressed="${k === 'square'}"><i class="ig-ico ig-${k}" aria-hidden="true"></i>${k}</button>`;
+  return `<div class="ig">
+    <div class="ig-controls">
+      <div class="ig-group" role="group" aria-label="Shape">${btn('square')}${btn('horizontal')}${btn('vertical')}</div>
+      <div class="ig-group ig-count" role="group" aria-label="Number of cards">
+        <button type="button" class="ig-step" data-d="-1" aria-label="Fewer cards">−</button>
+        <output class="ig-n" aria-live="polite"></output>
+        <button type="button" class="ig-step" data-d="1" aria-label="More cards">+</button>
+      </div>
+      <button type="button" class="ig-go">shuffle ♾</button>
+    </div>
+    <div class="ig-board" aria-label="A random spread of Infinity Zine cards"></div>
+    <p class="ig-odds"></p>
+    <p class="ig-hint">Tap a card to swap just that one.</p>
+  </div>`;
+}
+function initShuffle(root, p) {
+  const box = $('.ig', root); if (!box) return;
+  const s = (p.sections || []).find((x) => x.shuffle);
+  const cards = shuffleCards(p, s);
+  const board = $('.ig-board', box), out = $('.ig-n', box), odds = $('.ig-odds', box);
+  let shape = 'square', step = 1, laid = [];
+  const pick = (n) => { const a = cards.map((_, i) => i); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a.slice(0, n); };
+  const sci = (big) => { const t = big.toString(); return t.length < 7 ? Number(t).toLocaleString('en') : `${t[0]}.${t.slice(1, 3)} × 10<sup>${t.length - 1}</sup>`; };
+  const ways = (n) => { let w = 1n; for (let i = 0; i < n; i++) w *= BigInt(cards.length - i); return w; };
+  const cell = (i, k) => `<button type="button" class="ig-card" data-slot="${k}" style="--d:${k * 35}ms" aria-label="Card ${i + 1}, tap to swap"><img src="${esc(cards[i])}" alt="" draggable="false"></button>`;
+  function deal() {
+    const [c, r] = SHAPES[shape][step]; const n = c * r;
+    out.innerHTML = `<b>${n}</b> cards <small>${c} × ${r}</small>`;
+    $$('.ig-step', box).forEach((b) => { b.disabled = (+b.dataset.d < 0 && step === 0) || (+b.dataset.d > 0 && step === SHAPES[shape].length - 1); });
+    laid = pick(n);
+    board.style.setProperty('--c', c); board.style.setProperty('--r', r);
+    board.classList.remove('dealt'); void board.offsetWidth;
+    board.innerHTML = laid.map(cell).join(''); board.classList.add('dealt');
+    odds.innerHTML = `This spread is one of <b>${sci(ways(n))}</b> possible ways to lay out ${n} of the ${cards.length} cards.`;
+  }
+  $$('.ig-shape', box).forEach((b) => b.addEventListener('click', () => {
+    const cur = SHAPES[shape][step]; shape = b.dataset.shape;
+    // keep roughly the same number of cards when the shape changes
+    const want = cur[0] * cur[1], size = (g) => g[0] * g[1];
+    step = SHAPES[shape].reduce((best, g, i) => Math.abs(size(g) - want) < Math.abs(size(SHAPES[shape][best]) - want) ? i : best, 0);
+    $$('.ig-shape', box).forEach((x) => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
+    deal();
+  }));
+  $$('.ig-step', box).forEach((b) => b.addEventListener('click', () => { step = Math.max(0, Math.min(SHAPES[shape].length - 1, step + +b.dataset.d)); deal(); }));
+  $('.ig-go', box).addEventListener('click', deal);
+  board.addEventListener('click', (e) => {
+    const b = e.target.closest('.ig-card'); if (!b) return;
+    const k = +b.dataset.slot; const free = cards.map((_, i) => i).filter((i) => !laid.includes(i)); if (!free.length) return;
+    laid[k] = free[Math.floor(Math.random() * free.length)];
+    $('img', b).src = cards[laid[k]]; b.setAttribute('aria-label', `Card ${laid[k] + 1}, tap to swap`);
+    b.classList.remove('swap'); void b.offsetWidth; b.classList.add('swap');
+  });
+  deal();
+}
