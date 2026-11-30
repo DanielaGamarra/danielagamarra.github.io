@@ -627,3 +627,5 @@ body.flow .sheet .sheet-motif.has-media { width: 120px; height: 96px; top: 20px;
 .cover-art button.whole img { object-fit: contain; }
 .cover-art[style*="--cols"] { grid-template-columns: var(--cols); }
 @media (max-width: 760px) { .cover-art[style*="--cols"] { grid-template-columns: 1fr 1fr; align-items: center; } }
+/* panning the desk never highlights text */
+.desk.grabbing, .desk.grabbing * { user-select: none; -webkit-user-select: none; }

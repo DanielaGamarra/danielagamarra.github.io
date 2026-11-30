@@ -847,7 +847,7 @@ desk.addEventListener('pointermove', (e) => {
   }
   if (pan && e.pointerId === pan.id) {
     const dx = e.clientX - pan.x, dy = e.clientY - pan.y;
-    if (!dragMoved && Math.hypot(dx, dy) > 5) { dragMoved = true; desk.classList.add('grabbing'); desk.setPointerCapture(e.pointerId); hideHint(); }
+    if (!dragMoved && Math.hypot(dx, dy) > 5) { dragMoved = true; desk.classList.add('grabbing'); desk.setPointerCapture(e.pointerId); hideHint(); const sel = window.getSelection && window.getSelection(); if (sel && !sel.isCollapsed) sel.removeAllRanges(); }
     if (dragMoved) { cam.x = pan.cx + dx; cam.y = pan.cy + dy; applyCam(); }
   }
 });
