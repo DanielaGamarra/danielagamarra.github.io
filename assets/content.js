@@ -808,7 +808,7 @@ export const lenses = {
       { n: '50k + 10k', label: 'on TikTok + Instagram' },
     ],
     pages: [['films', [1, 0]], ['comics', [2, 0]], ['games', [1, 1]], ['studio', [2, 1]], ['tools', [0, 1]], ['awards', [-1, 0]], ['about', [-1, 1]]],
-    projects: ['aota', 'appetite', 'behind', 'trash-squad', 'strands', 'awwm', 'mod', 'rosa-cuchillo', 'mario-vargas-llosa', 'distortion', 'illus', 'calling', 'cusco', 'kadabra', 'fusewave', 'azoove', 'thrive-table', 'indaga', 'creator', 'instagram', 'hd-web', 'hd-draw'],
+    projects: ['aota', 'appetite', 'behind', 'trash-squad', 'strands', 'awwm', 'mod', 'rosa-cuchillo', 'mario-vargas-llosa', 'distortion', 'illus', 'calling', 'cusco', 'kadabra', 'fusewave', 'azoove', 'thrive-table', 'indaga', 'hd-web', 'hd-draw'],
     override: { 'hd-draw': { also: [] } }, // Brushest only under tools here
     titles: {
       films: { title: 'AI animation', note: 'what I direct now' },

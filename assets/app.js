@@ -744,7 +744,11 @@ function zoomAt(f, px, py) {
   const wx = (px - cam.x) / cam.z, wy = (py - cam.y) / cam.z;
   cam.z = z; cam.x = px - wx * z; cam.y = py - wy * z; applyCam();
 }
+// "all pages" zooms out; the same button then reads "page focus" and flies back to that page
+let fitFrom = null;
+const setFitLabel = () => { const b = $('#btn-fit'); if (!b) return; $('span', b).textContent = fitFrom ? 'page focus' : 'all pages'; b.title = fitFrom ? 'Back to the page you were on' : 'See every page'; b.setAttribute('aria-pressed', String(!!fitFrom)); };
 function goTo(id, smooth = true) {
+  if (fitFrom) { fitFrom = null; setFitLabel(); }
   const el = document.getElementById(id);
   if (!el) return;
   if (FLOW) { el.scrollIntoView({ behavior: smooth && !REDUCE ? 'smooth' : 'auto', block: 'start' }); return; }
@@ -752,7 +756,12 @@ function goTo(id, smooth = true) {
   smooth ? flyTo(t) : (Object.assign(cam, t), applyCam());
   if (smooth) drawTrail(id);
 }
-function fitAll() { flyTo(viewFor(bounds, { maxZ: 1, alignTop: false, pad: 40 }), 1100); }
+function fitAll() {
+  if (fitFrom) return goTo(fitFrom);
+  const from = ($('.tab.on') || { dataset: {} }).dataset.go || 'cover';
+  flyTo(viewFor(bounds, { maxZ: 1, alignTop: false, pad: 40 }), 1100);
+  fitFrom = from; setFitLabel();
+}
 
 // ------------------------------------------------------------ tabs + active page
 const tabs = $('#tabs');
