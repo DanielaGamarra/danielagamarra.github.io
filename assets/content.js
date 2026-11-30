@@ -795,8 +795,8 @@ export const lenses = {
     open: 'open to AI animation, art direction + game art roles',
     coverArt: [
       ['assets/img/appetite.jpg', 'appetite', 'Appetite, AI short film still'],
-      ['assets/img/trash-squad/key-art.jpg', 'trash-squad', 'Trash Squad key art'],
-      ['assets/img/comics/rosa-cover-wrap.jpg', 'rosa-cuchillo', 'Rosa Cuchillo cover'],
+      ['assets/img/mod-machine-of-dreams.jpg', 'mod', 'MOD · Machine of Dreams webtoon'],
+      ['assets/img/behind-the-seat.jpg', 'behind', 'Behind the Seat, ASCII animation'],
       ['assets/img/the-calling.jpg', 'calling', 'The Calling game'],
     ],
     hero: "I direct animated stories with a human-first AI pipeline, and I draw. More than ten years as an artist and art lead: comics with Penguin Random House, games like The Calling and Escuela Kadabra, and now AI films and shows like All of the Above. The artist leads, the tools follow. This is my digibook, a digital sketchbook. Flip through the pages, or doodle in the margins.",
