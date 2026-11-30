@@ -813,7 +813,7 @@ export const lenses = {
     titles: {
       films: { title: 'AI animation', note: 'what I direct now' },
       comics: { title: 'comics & my art', note: 'by hand, always' },
-      studio: { title: 'art leadership', note: 'art lead, creative director, founder', listLabel: 'roles I led',
+      studio: { title: 'leadership', note: 'art lead, creative director, founder', listLabel: 'roles I led',
         list: [
           ['Founder & Creative Director · Indaga Studios', 'my own studio, Lima then Toronto · ran a two-year production with an 11-person team'],
           ['Creative Director & Lead Designer · The Calling', 'interactive experience for career guidance · Indaga Studios + M.O.V.E., 2021 to 2025'],
