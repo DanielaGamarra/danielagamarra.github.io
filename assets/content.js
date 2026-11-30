@@ -790,8 +790,8 @@ export const lenses = {
   // General portfolio: AI animation first, plus my art, comics, art leadership, AI tools and games. plain look.
   general: {
     plain: true,
-    title: 'General', role: 'AI Animation Director, Artist & Art Lead',
-    tagline: 'AI animation, comics, games and art, led by an artist.',
+    title: 'General', role: 'Creative Director & Visual Storyteller',
+    tagline: 'Work across comics, video games and AI animation.',
     open: 'open to AI animation, art direction + game art roles',
     coverArt: [
       ['assets/img/appetite.jpg', 'appetite', 'Appetite, AI short film still', 1.778],
@@ -799,8 +799,8 @@ export const lenses = {
       ['assets/img/behind-the-seat-strip.jpg', 'behind', 'Behind the Seat, ASCII animation', 1.7],
       ['assets/img/the-calling.jpg', 'calling', 'The Calling game', 1.778],
     ],
-    hero: "I direct animated stories with a human-first AI pipeline, and I draw. More than ten years as an artist and art lead: comics with Penguin Random House, games like The Calling and Escuela Kadabra, and now AI films and shows like All of the Above. The artist leads, the tools follow. This is my digibook, a digital sketchbook. Flip through the pages, or doodle in the margins.",
-    heroMarks: ['animated stories', 'human-first AI pipeline', 'I draw', 'artist and art lead', 'All of the Above', 'digibook'],
+    hero: "I'm a creative director and visual storyteller, with work across comics, video games and AI animation. More than ten years of drawing stories and leading art teams: graphic novels with Penguin Random House, games like The Calling and Escuela Kadabra, and now AI films and shows like All of the Above, made with a human-first pipeline. This is my digibook, a digital sketchbook. Flip through the pages, or doodle in the margins.",
+    heroMarks: ['creative director', 'visual storyteller', 'comics', 'video games', 'AI animation', 'All of the Above', 'digibook'],
     stats: [
       { n: '10+', label: 'years drawing for a living' },
       { n: '11', label: 'person team, led for two years' },

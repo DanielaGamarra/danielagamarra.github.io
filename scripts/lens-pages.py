@@ -9,7 +9,7 @@ LENSES = {
   'direction': ('Artist, Art & Creative Director', 'Daga (Daniela Gamarra): artist, art and creative director in Toronto. Comics, games and animated stories, from the first sketch to the team that ships it.', 'assets/og.jpg'),
   'narrative': ('Writer, Narrative Designer & Storyteller', 'Daga (Daniela Gamarra): writer and narrative designer in Toronto. Stories for comics, webtoons, games and animated shows.', 'assets/og.jpg'),
   'product':   ('Product Designer, Producer & Project Manager', 'Daga (Daniela Gamarra): product designer, producer and project manager in Toronto. Apps, tools and games from research to launch.', 'assets/og.jpg'),
-  'general':   ('AI Animation Director, Artist & Art Lead', 'Daga (Daniela Gamarra): AI animation director, artist and art lead in Toronto. AI films and shows, comics with Penguin Random House, games and original art.', 'assets/og.jpg'),
+  'general':   ('Creative Director & Visual Storyteller', 'Daga (Daniela Gamarra): creative director and visual storyteller in Toronto, with work across comics, video games and AI animation.', 'assets/og.jpg'),
   'game-ux':   ('Game UX/UI Designer & Game Designer', 'Daga (Daniela Gamarra): game UX/UI designer and game designer in Toronto. The Calling, Escuela Kadabra, Cusco Paradox, Azoove.', 'assets/og.jpg'),
 }
 src = (R / 'index.html').read_text()
