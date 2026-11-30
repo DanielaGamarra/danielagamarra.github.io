@@ -510,7 +510,7 @@ function buildCover() {
       <p class="cover-hola"><span class="h">Hola, I'm ${esc(C.site.name)}</span><span class="n">(${esc(C.site.fullName)})</span></p>
     </div>
     <div class="cover-role"><span class="r"><em>${esc(C.site.role)}</em></span><span class="loc">📍 ${esc(C.site.location)}</span></div>
-    ${LENS && LENS.coverArt ? `<div class="cover-art">${LENS.coverArt.map(([src, pid, alt]) => `<button type="button" data-open="${esc(pid)}" aria-label="Open ${esc(alt)}"><img src="${esc(thumbOf(src))}" alt="${esc(alt)}"></button>`).join('')}</div>` : ''}
+    ${LENS && LENS.coverArt ? `<div class="cover-art"${LENS.coverArt.every((x) => x[3]) ? ` style="--cols:${LENS.coverArt.map((x) => x[3] + 'fr').join(' ')}"` : ''}>${LENS.coverArt.map(([src, pid, alt, ratio]) => `<button type="button" data-open="${esc(pid)}" aria-label="Open ${esc(alt)}"${ratio ? ` class="whole" style="aspect-ratio:${ratio}"` : ''}><img src="${esc(thumbOf(src))}" alt="${esc(alt)}"></button>`).join('')}</div>` : ''}
     <div class="flow" aria-label="${esc(C.site.hero)}">
       <div class="cat" role="img" aria-label="Berlin the cat, draggable">
         <svg viewBox="0 0 200 180" aria-hidden="true">

@@ -622,3 +622,8 @@ body.flow .sheet .sheet-motif.has-media { width: 120px; height: 96px; top: 20px;
 .plain .tab[data-tint] b { color: inherit; opacity: .75; }
 .plain .tab.on b { opacity: 1; }
 .ig-wow { font: 700 17px var(--hand); color: #6fd3f7; white-space: nowrap; display: inline-block; transform: rotate(-2deg); }
+/* cover strip pieces shown whole (no crop): the slot takes the image's own shape */
+.cover-art button.whole { height: auto; }
+.cover-art button.whole img { object-fit: contain; }
+.cover-art[style*="--cols"] { grid-template-columns: var(--cols); }
+@media (max-width: 760px) { .cover-art[style*="--cols"] { grid-template-columns: 1fr 1fr; align-items: center; } }
