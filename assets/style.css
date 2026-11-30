@@ -629,3 +629,7 @@ body.flow .sheet .sheet-motif.has-media { width: 120px; height: 96px; top: 20px;
 @media (max-width: 760px) { .cover-art[style*="--cols"] { grid-template-columns: 1fr 1fr; align-items: center; } }
 /* panning the desk never highlights text */
 .desk.grabbing, .desk.grabbing * { user-select: none; -webkit-user-select: none; }
+.sheet .lock-form .pw-wrap { position: relative; display: inline-flex; }
+.sheet .lock-form .pw-wrap input { padding-right: 40px; }
+.sheet .lock-form .pw-eye { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); background: none; border: 0; cursor: pointer; font-size: 16px; padding: 4px 6px; opacity: .55; line-height: 1; }
+.sheet .lock-form .pw-eye:hover, .sheet .lock-form .pw-eye.on { opacity: 1; }

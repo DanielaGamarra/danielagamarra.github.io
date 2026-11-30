@@ -957,7 +957,7 @@ function openLock(p) {
     <h2 id="sheet-title">${esc(p.title)}</h2>
     <span class="role">${esc(p.role)}</span>
     <p>${esc(p.blurb)}</p>
-    <form class="lock-form"><label>password <input type="password" autocomplete="off" required></label><button class="cta dark" type="submit">unlock</button><span class="lock-err" role="status"></span></form>`;
+    <form class="lock-form"><label>password <span class="pw-wrap"><input type="password" autocomplete="off" required><button type="button" class="pw-eye" aria-label="Show password" aria-pressed="false">👁</button></span></label><button class="cta dark" type="submit">unlock</button><span class="lock-err" role="status"></span></form>`;
   sheetWrap.hidden = false;
   $('.close', sheet).addEventListener('click', closeSheet);
   const form = $('.lock-form', sheet), input = $('input', form), err = $('.lock-err', form);
@@ -1424,3 +1424,11 @@ function initShuffle(root, p) {
   });
   deal();
 }
+
+// eye button on the lock form: show / hide what you typed
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('.pw-eye'); if (!b) return;
+  const i = b.parentElement.querySelector('input'); const show = i.type === 'password';
+  i.type = show ? 'text' : 'password'; b.setAttribute('aria-pressed', String(show)); b.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+  b.classList.toggle('on', show); i.focus();
+});
