@@ -459,7 +459,7 @@ function listCard(p) {
   const el = document.createElement('article');
   el.className = 'card lines-card'; el.dataset.id = 'list-' + p.id;
   el.style.setProperty('--r', '-0.5deg'); el.style.transform = 'rotate(var(--r))';
-  el.innerHTML = `<div class="kind">also at my table</div><ul class="plist">${p.list.map(([t, d]) => `<li><b>${esc(t)}</b><small>${esc(d)}</small></li>`).join('')}</ul>`;
+  el.innerHTML = `<div class="kind">${esc(p.listLabel || 'also at my table')}</div><ul class="plist">${p.list.map(([t, d]) => `<li><b>${esc(t)}</b><small>${esc(d)}</small></li>`).join('')}</ul>`;
   return el;
 }
 function linesCard(list) {

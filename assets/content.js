@@ -787,4 +787,42 @@ export const lenses = {
     projects: ['calling', 'kadabra', 'cusco', 'azoove', 'thrive-table', 'behind'],
     move: { behind: 'games' },
   },
+  // General portfolio: AI animation first, plus my art, comics, art leadership, AI tools and games. plain look.
+  general: {
+    plain: true,
+    title: 'General', role: 'AI Animation Director, Artist & Art Lead',
+    tagline: 'AI animation, comics, games and art, led by an artist.',
+    open: 'open to AI animation, art direction + game art roles',
+    coverArt: [
+      ['assets/img/appetite.jpg', 'appetite', 'Appetite, AI short film still'],
+      ['assets/img/trash-squad/key-art.jpg', 'trash-squad', 'Trash Squad key art'],
+      ['assets/img/comics/rosa-cover-wrap.jpg', 'rosa-cuchillo', 'Rosa Cuchillo cover'],
+      ['assets/img/the-calling.jpg', 'calling', 'The Calling game'],
+    ],
+    hero: "I direct animated stories with a human-first AI pipeline, and I draw. More than ten years as an artist and art lead: comics with Penguin Random House, games like The Calling and Escuela Kadabra, and now AI films and shows like All of the Above. The artist leads, the tools follow. This is my digibook, a digital sketchbook. Flip through the pages, or doodle in the margins.",
+    heroMarks: ['animated stories', 'human-first AI pipeline', 'I draw', 'artist and art lead', 'All of the Above', 'digibook'],
+    stats: [
+      { n: '10+', label: 'years drawing for a living' },
+      { n: '11', label: 'person team, led for two years' },
+      { n: '2', label: 'graphic novels with Penguin Random House' },
+      { n: '50k + 10k', label: 'on TikTok + Instagram' },
+    ],
+    pages: [['films', [1, 0]], ['comics', [2, 0]], ['games', [1, 1]], ['studio', [2, 1]], ['tools', [0, 1]], ['awards', [-1, 0]], ['about', [-1, 1]]],
+    projects: ['aota', 'appetite', 'behind', 'trash-squad', 'strands', 'awwm', 'mod', 'rosa-cuchillo', 'mario-vargas-llosa', 'distortion', 'illus', 'calling', 'cusco', 'kadabra', 'fusewave', 'azoove', 'thrive-table', 'indaga', 'creator', 'instagram', 'hd-web', 'hd-draw'],
+    override: { 'hd-draw': { also: [] } }, // Brushest only under tools here
+    titles: {
+      films: { title: 'AI animation', note: 'what I direct now' },
+      comics: { title: 'comics & my art', note: 'by hand, always' },
+      studio: { title: 'art leadership', note: 'art lead, creative director, founder', listLabel: 'roles I led',
+        list: [
+          ['Founder & Creative Director · Indaga Studios', 'my own studio, Lima then Toronto · ran a two-year production with an 11-person team'],
+          ['Creative Director & Lead Designer · The Calling', 'interactive experience for career guidance · Indaga Studios + M.O.V.E., 2021 to 2025'],
+          ['Creative Director, Lead Designer & Producer · Cusco Paradox', 'game demo · Indaga Studios, 2021'],
+          ['Art Lead, then Art Direction & Production · Escuela Kadabra', 'educational game · Innova Schools, 2019 to 2021'],
+          ['Penciler & art direction · Rosa Cuchillo', 'graphic novel · Penguin Random House, 2021'],
+          ['Art Lead · Trash Squad', 'visual development, character design and storyboards · guided the production team'],
+        ] },
+      tools: { title: 'AI & tools I build', note: 'because the right tool did not exist' },
+    },
+  },
 };
