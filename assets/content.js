@@ -213,7 +213,7 @@ export const projects = [
     tags: ['Game UX/UI'],
     title: 'The Calling',
     kind: 'Interactive experience · career guidance · Indaga Studios',
-    role: 'Creative Director, Lead Designer',
+    role: 'Creative Director & Producer',
     year: '2021–2025',
     motif: '🧭',
     img: 'assets/img/the-calling.jpg',
@@ -249,7 +249,7 @@ export const projects = [
       },
       {
         h: 'User flow',
-        text: 'As Lead Designer, I worked with a junior designer to keep improving the experience: intuitive, instructional, and still an immersive game world, since most of the game is UI.',
+        text: 'As creative director, I worked with a junior designer to keep improving the experience: intuitive, instructional, and still an immersive game world, since most of the game is UI.',
         loop: ['Explore', 'Talk to a character', 'Vocational minigame', 'Update career profile'],
       },
       {
@@ -302,12 +302,12 @@ export const projects = [
     team: [{ name: 'Alejandro Melian', role: 'Game design' }, { name: 'Yoshi Capurro', role: 'Art support' }],
     title: 'Cusco Paradox',
     kind: 'Game (demo) · Indaga Studios',
-    role: 'Creative Director, Lead Designer & Producer',
+    role: 'Creative Director, Art Lead & Writer',
     year: '2021',
     motif: '🦙',
     img: 'assets/img/cusco-paradox.jpg',
     tagline: 'An LGBTQ+ narrative puzzle game about a fox being trapped in the Incan netherworld.',
-    blurb: 'My own queer Inca game. An educational interactive experience made at Indaga Studios, where I led creative direction, art direction and production.',
+    blurb: 'My own queer Inca game. An educational interactive experience made at Indaga Studios, where I was the creative director and art lead, and wrote the game.',
     links: [{ label: 'play the demo on itch.io', url: 'https://indagastudios.itch.io/cuscoparadox' }],
     sections: [
       {
@@ -361,14 +361,14 @@ export const projects = [
     tags: ['Game UX/UI', 'Writing'],
     title: 'Escuela Kadabra',
     kind: 'Educational game · Innova Schools',
-    role: 'Art Lead, Lead UX/UI Designer, then Art Direction & Production',
+    role: 'Art Lead, Lead UX/UI Designer & Writer',
     year: '2019–2021',
     motif: '🎩',
     img: 'assets/img/escuela-kadabra.jpg',
     video: 'https://www.youtube.com/watch?v=9lFaFwQrFaA',
     tagline: 'An educational side-scroller narrative game for kids.',
     facts: ['Completion rate up from 0.38% to 30%', 'Reading comprehension minigames: vocabulary, decoding and inferential meaning', 'Explore the world of Eureka and the Ekai, mythical creatures who guide the learning', 'Made with Unity and Figma'],
-    blurb: 'I designed an educational experience for a critical issue in Latin America: low reading comprehension among children, which becomes a bigger challenge as they grow and meet more complex information. Escuela Kadabra uses a gamified approach to build essential communication skills, including vocabulary, decoding and inferential thinking. I was the Art Lead and Lead Experience Designer (UX/UI). Later I moved into art direction and production, managing pipelines, briefs and quality assurance with in-house artists and contractors from Peru and Spain.',
+    blurb: 'I designed an educational experience for a critical issue in Latin America: low reading comprehension among children, which becomes a bigger challenge as they grow and meet more complex information. Escuela Kadabra uses a gamified approach to build essential communication skills, including vocabulary, decoding and inferential thinking. I was the Art Lead, the Lead Experience Designer (UX/UI) and the writer.',
     sections: [
       {
         h: 'The challenge',
@@ -566,7 +566,7 @@ export const projects = [
     links: [{ label: 'indagastudios.com', url: 'https://www.indagastudios.com/' }],
     title: 'Indaga Studios',
     kind: 'My studio · Lima → Toronto',
-    role: 'Founder, lead designer, producer',
+    role: 'Founder, Creative Director & Producer',
     year: '2021–now',
     motif: '⭐',
     blurb: 'My own studio. Interactive experiences about 2SLGBTQ+ inclusion, mental health and career guidance; then original IP and AI-assisted animation. I ran a two-year production with an 11-person team, vendors across time zones, budgets, briefs and the art bible.',
@@ -636,7 +636,7 @@ export const talks = [
 
 // ---------------------------------------------------------------- CV only
 export const experience = [
-  { role: 'Lead Designer, Producer', org: 'Indaga Studios', where: 'Lima, Peru', when: 'Nov 2021 – Mar 2025',
+  { role: 'Founder, Creative Director & Producer', org: 'Indaga Studios', where: 'Lima, Peru', when: 'Nov 2021 – Mar 2025',
     points: ['Creative direction and brand strategy for interactive experiences: Empathy Hearts, Cusco Paradox, The Calling.', 'Art bible, briefs and pipelines for an 11-person team plus vendors across time zones.', 'Pitch decks, trailers, web and social for each launch.'] },
   { role: 'Product Designer, Main Artist', org: 'ThrivePal', where: 'New York (remote)', when: 'Apr 2024 – now',
     points: ['Mobile-first UX/UI from user research; art direction and brand guidelines.', 'Main artist on a cozy cafe game: character design, UI art and environment assets.'] },
@@ -815,14 +815,15 @@ export const lenses = {
       comics: { title: 'comics & my art', note: 'by hand, always' },
       studio: { title: 'leadership', note: 'art lead, creative director, founder', listLabel: 'roles I led',
         list: [
-          ['Founder & Creative Director · Indaga Studios', 'my own studio, Lima then Toronto · ran a two-year production with an 11-person team'],
-          ['Creative Director & Lead Designer · The Calling', 'interactive experience for career guidance · Indaga Studios + M.O.V.E., 2021 to 2025'],
-          ['Creative Director, Lead Designer & Producer · Cusco Paradox', 'game demo · Indaga Studios, 2021'],
-          ['Art Lead, then Art Direction & Production · Escuela Kadabra', 'educational game · Innova Schools, 2019 to 2021'],
+          ['Founder, Creative Director & Producer · Indaga Studios', 'my own studio, Lima then Toronto · ran a two-year production with an 11-person team'],
+          ['Creative Director & Producer · The Calling', 'interactive experience for career guidance · Indaga Studios + M.O.V.E., 2021 to 2025'],
+          ['Creative Director, Art Lead & Writer · Cusco Paradox', 'game demo · Indaga Studios, 2021'],
+          ['Art Lead, Lead UX/UI Designer & Writer · Escuela Kadabra', 'educational game · Innova Schools, 2019 to 2021'],
           ['Penciler & art direction · Rosa Cuchillo', 'graphic novel · Penguin Random House, 2021'],
           ['Art Lead · Trash Squad', 'visual development, character design and storyboards · guided the production team'],
         ] },
       tools: { title: 'AI & tools I build', note: 'because the right tool did not exist' },
+      games: { order: ['calling', 'cusco', 'kadabra', 'thrive-table', 'azoove', 'fusewave'] }, // Fusewave last
     },
   },
 };
