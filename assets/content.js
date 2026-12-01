@@ -825,7 +825,7 @@ export const lenses = {
     ],
     pages: [['games', [1, 0]], ['comics', [2, 0]], ['films', [1, 1]], ['studio', [2, 1]], ['tools', [0, 1]], ['awards', [-1, 0]], ['about', [-1, 1]]], // games, comics, AI animation first
     projects: ['aota', 'appetite', 'behind', 'trash-squad', 'strands', 'awwm', 'mod', 'rosa-cuchillo', 'mario-vargas-llosa', 'distortion', 'illus', 'calling', 'cusco', 'kadabra', 'fusewave', 'azoove', 'thrive-table', 'indaga', 'giftagame', 'hd-web', 'hd-draw', 'ganttier', 'infinity-zine', 'loose-lines', 'short-comics'],
-    override: { 'hd-draw': { also: [] }, aota: { dev: true }, strands: { dev: true }, awwm: { dev: true }, behind: { also: ['games'], tags: [] }, giftagame: { also: [] } },
+    override: { 'hd-draw': { also: [] }, aota: { dev: true }, strands: { dev: true }, awwm: { dev: true }, behind: { also: ['games'], tags: [] }, giftagame: { also: [], tags: [] } },
     move: { giftagame: 'studio' }, // Brushest only under tools; round in-development badge on the shows
     titles: {
       films: { title: 'animation & AI animation', note: 'what I direct now' },
