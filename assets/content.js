@@ -236,11 +236,13 @@ export const projects = [
         h: 'Creative & art direction',
         text: 'I led the project across experience design and art direction, working with cross-functional teams on everything the game needed, from narrative design and technical implementation to stakeholder engagement and strategy. I led the creative and artistic vision of the game, from concept art and briefs to designing and maintaining the art bible and organizing the team. I set high-quality standards for asset production, kept the team on schedule, and set the direction and artistic mood of the experience. With our artists, designers and tech artists, I chose the visual direction from the first concept to the final iteration, leading the in-house art team and international contractors who created the characters and the world.',
         note: 'Art by Brenda Barrueta (Lead Artist), Satoshi Waku (UX/UI) and Yoshi Capurro (Technical Artist), under my creative direction.',
+        gallery: [{ src: 'assets/img/calling/first-key-art.jpg', wide: true }, 'assets/img/calling/town-map.jpg', 'assets/img/calling/town-lineart.jpg', 'assets/img/calling/stone-circle.jpg', 'assets/img/calling/star-altar.jpg'],
       },
       {
         h: 'Character style & camera',
         text: 'I developed and kept the character style consistent with the artists across every in-game character, with close attention to asset sizes, style and color palette. I also worked with the artists to polish the camera angle, giving the game its own immersive look and feel.',
         note: 'Character sheets, props and scale charts by Brenda Barrueta, under my art direction.',
+        gallery: ['assets/img/calling/char-lineup.jpg', 'assets/img/calling/char-turnaround.jpg', { src: 'assets/img/calling/scale-chart.jpg', wide: true }, 'assets/img/calling/props-plants.jpg', 'assets/img/calling/camera.jpg'],
       },
       {
         h: 'The challenge',
