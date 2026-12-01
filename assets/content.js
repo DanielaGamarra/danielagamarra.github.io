@@ -421,6 +421,7 @@ export const projects = [
     year: '2023–2024',
     motif: '🎮',
     img: 'assets/img/azoove/key-art.jpg',
+    video: 'https://www.youtube.com/watch?v=SgvEMeC68ZI', // trailer
     gallery: ['assets/img/azoove/ui-1.jpg', 'assets/img/azoove/ui-2.jpg', 'assets/img/azoove/ui-3.jpg', 'assets/img/azoove/ui-4.jpg', 'assets/img/azoove/ui-5.jpg', 'assets/img/azoove/ui-6.jpg', 'assets/img/azoove/ui-7.jpg'],
     blurb: 'I worked alongside the creative director to redesign the existing interface and create new features, fixing usability issues and making the visual experience more immersive. I defined the UI art direction that became the game\'s visual identity, and iterated the player experience from user research.',
   },
