@@ -580,6 +580,7 @@ export const projects = [
     links: [{ label: 'indagastudios.com', url: 'https://www.indagastudios.com/' }],
     title: 'Indaga Studios',
     kind: 'My studio · Lima → Toronto',
+    pressFrom: ['empathy'], // the studio's press (Empathy Hearts) shows on its page
     role: 'Founder, Creative Director & Producer',
     year: '2021–now',
     motif: '⭐',
@@ -825,11 +826,11 @@ export const lenses = {
     pages: [['games', [1, 0]], ['comics', [2, 0]], ['films', [1, 1]], ['studio', [2, 1]], ['tools', [0, 1]], ['awards', [-1, 0]], ['about', [-1, 1]]], // games, comics, AI animation first
     projects: ['aota', 'appetite', 'behind', 'trash-squad', 'strands', 'awwm', 'mod', 'rosa-cuchillo', 'mario-vargas-llosa', 'distortion', 'illus', 'calling', 'cusco', 'kadabra', 'fusewave', 'azoove', 'thrive-table', 'indaga', 'giftagame', 'hd-web', 'hd-draw', 'ganttier', 'infinity-zine', 'loose-lines', 'short-comics'],
     override: { 'hd-draw': { also: [] }, aota: { dev: true }, strands: { dev: true }, awwm: { dev: true }, behind: { also: ['games'] }, giftagame: { also: [] } },
-    move: { 'trash-squad': 'studio', giftagame: 'studio' }, // not AI: sits with the leadership roles // Brushest only under tools; round in-development badge on the shows
+    move: { giftagame: 'studio' }, // Brushest only under tools; round in-development badge on the shows
     titles: {
-      films: { title: 'AI animation', note: 'what I direct now' },
+      films: { title: 'animation & AI animation', note: 'what I direct now' },
       comics: { title: 'comics & my art', note: 'by hand, always', roles: null }, // no 'what I do' card
-      studio: { title: 'leadership & entrepreneurship', note: 'art lead, creative director, founder', order: ['indaga', 'giftagame', 'trash-squad'], listLabel: 'roles I led',
+      studio: { title: 'leadership & entrepreneurship', note: 'art lead, creative director, founder', order: ['indaga', 'giftagame'], listLabel: 'roles I led',
         list: [
           ['Founder, Creative Director & Producer · Indaga Studios', 'my own studio, Lima then Toronto · ran a two-year production with an 11-person team'],
           ['Creative Director & Producer · The Calling', 'interactive experience for career guidance · Indaga Studios + M.O.V.E., 2021 to 2025'],

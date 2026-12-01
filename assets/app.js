@@ -991,7 +991,7 @@ function openSheet(p) {
     ${p.team ? `<div class="press team"><b>team</b>${p.team.map((t) => `<span>${esc(t.name)} <small>${esc(t.role)}</small></span>`).join('')}</div>` : ''}
     ${(p.sections || []).map((s) => `<section class="sec"><h3>${esc(s.h)}</h3>${s.text ? `<p>${esc(s.text)}</p>` : ''}${s.items ? `<ul class="insights">${s.items.map((t) => { const i = t.indexOf(' Action: '); return i < 0 ? `<li>${esc(t)}</li>` : `<li>${esc(t.slice(0, i))}<span class="act"><b>Action:</b> ${esc(t.slice(i + 9))}</span></li>`; }).join('')}</ul>` : ''}${s.loop ? loopSvg(s.loop) : ''}${s.flow ? flowHtml(s.flow) : ''}${s.shuffle ? shuffleHtml(p, s) : ''}${s.gallery ? galleryHtml(s.gallery, p.title) : ''}${s.note ? `<p class="note">${esc(s.note)}</p>` : ''}</section>`).join('')}
     ${p.gallery ? galleryHtml(p.gallery, p.title) : ''}
-    ${(C.press || []).some((x) => x.project === p.id) ? `<div class="press"><b>featured in</b>${C.press.filter((x) => x.project === p.id).map((x) => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.outlet)} ↗</a>`).join('')}</div>` : ''}
+    ${(C.press || []).some((x) => [p.id, ...(p.pressFrom || [])].includes(x.project)) ? `<div class="press"><b>featured in</b>${C.press.filter((x) => [p.id, ...(p.pressFrom || [])].includes(x.project)).map((x) => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.outlet)} ↗</a>`).join('')}</div>` : ''}
     ${p.links ? `<div class="links">${p.links.map((l) => `<a class="cta dark" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('')}</div>` : ''}
     ${p.todo ? `<div class="todo">${esc(p.todo)}</div>` : ''}`;
   sheetWrap.hidden = false;
