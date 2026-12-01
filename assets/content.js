@@ -110,7 +110,7 @@ export const projects = [
     role: 'Creator · story, design, code',
     year: '2026',
     motif: '🚕',
-    img: 'assets/img/behind-the-seat.jpg', pos: '50% 50%',
+    img: 'assets/img/behind-the-seat-strip.jpg', pos: '50% 72%', // title centred, low in the frame
     blurb: 'A rainy night, a taxi, and a driver who asks one question: "When?" The passenger answers in one line and the ride becomes a memory, drawn entirely in ASCII characters that flow around you.',
     links: [{ label: 'take the ride', url: 'https://behindtheseat.vercel.app' }, { label: 'read the case study', url: 'case-studies/behind-the-seat/' }],
   },
@@ -808,8 +808,8 @@ export const lenses = {
       { n: '50k + 10k', label: 'on TikTok + Instagram' },
     ],
     pages: [['films', [1, 0]], ['comics', [2, 0]], ['games', [1, 1]], ['studio', [2, 1]], ['tools', [0, 1]], ['awards', [-1, 0]], ['about', [-1, 1]]],
-    projects: ['aota', 'appetite', 'behind', 'trash-squad', 'strands', 'awwm', 'mod', 'rosa-cuchillo', 'mario-vargas-llosa', 'distortion', 'illus', 'calling', 'cusco', 'kadabra', 'fusewave', 'azoove', 'thrive-table', 'indaga', 'hd-web', 'hd-draw'],
-    override: { 'hd-draw': { also: [] } }, // Brushest only under tools here
+    projects: ['aota', 'appetite', 'behind', 'trash-squad', 'strands', 'awwm', 'mod', 'rosa-cuchillo', 'mario-vargas-llosa', 'distortion', 'illus', 'calling', 'cusco', 'kadabra', 'fusewave', 'azoove', 'thrive-table', 'indaga', 'hd-web', 'hd-draw', 'ganttier'],
+    override: { 'hd-draw': { also: [] }, aota: { dev: true }, strands: { dev: true }, awwm: { dev: true } }, // Brushest only under tools; round in-development badge on the shows
     titles: {
       films: { title: 'AI animation', note: 'what I direct now' },
       comics: { title: 'comics & my art', note: 'by hand, always' },
