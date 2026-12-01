@@ -942,7 +942,7 @@ const LOCK_ART = `    .--------.
 |   ::::||::::   |
 '----------------'`;
 async function tryUnlock(pw) {
-  const d = await (await fetch('assets/locked.json')).json();
+  const d = await (await fetch('assets/locked.json', { cache: 'no-cache' })).json(); // always the newest lock
   const b = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
   const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
   const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b(d.salt), iterations: d.iter, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
