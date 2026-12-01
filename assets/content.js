@@ -400,6 +400,7 @@ export const projects = [
       {
         h: 'Pixel art for low-end phones',
         text: 'The app had to run on low-end devices, so the challenge was to make the simplest yet most immersive experience for kids and their parents. Our answer was a full pixel art style, and there I took another hat: Art Lead, with 2 in-house designers and artists, plus contractors abroad. I led the team producing characters, props, animations and UI, and during production I ran feedback sessions to keep the style consistent and raise the quality of each artist\'s work.',
+        gallery: [{ src: 'assets/img/kadabra/forest.jpg', wide: true }, 'assets/img/kadabra/desert.jpg', 'assets/img/kadabra/new-ekai.jpg', 'assets/img/kadabra/ekai-select.jpg', 'assets/img/kadabra/story.jpg', 'assets/img/kadabra/ekai-gems.jpg'],
       },
       {
         h: 'Live game experience',
@@ -409,6 +410,7 @@ export const projects = [
       {
         h: 'Wireframes & sketches',
         text: 'I did rapid prototyping with the education team to draft the game concept and its features together. Then I refined the pixel art UI and tested it many times with children aged 8 to 11, until it was both attractive and easy to use for the lower dexterity of younger players.',
+        gallery: ['assets/img/kadabra/wireframes.jpg', 'assets/img/kadabra/user-flows.jpg'],
       },
     ],
   },
