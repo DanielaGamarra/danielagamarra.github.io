@@ -422,7 +422,7 @@ const thumbs = [];
 // Projects made at Indaga Studios carry the studio logo.
 const isIndaga = (p) => p.indaga || /Indaga Studios/.test(p.kind || '');
 const studioBadge = (p) => isIndaga(p) ? '<span class="studio-badge" title="Made at Indaga Studios" role="img" aria-label="Made at Indaga Studios"><i></i></span>' : '';
-const tagsHtml = (p) => p.tags ? `<div class="tags">${p.tags.map((t) => `<span>${esc(t)}</span>`).join('')}</div>` : '';
+const tagsHtml = () => ''; // outline category tags are not shown anywhere; the green role tag says it
 // fair: true = an orange price tag on the image's top right
 const thumbOf = (src) => (LENS && LENS.thumbs && src) ? 'assets/img/thumbs/' + src.split('/').pop() : src;
 const fairTag = (p) => (p.dev ? '<span class="dev-badge">in<br>development</span>' : '') + (p.fair ? `<span class="fair-tag-wrap"><span class="fair-tag">${FAIR_TXT}</span></span>` : '');
