@@ -1043,7 +1043,7 @@ function closeSheet() {
   lastFocus = null;
 }
 sheetWrap.addEventListener('click', (e) => { if (e.target === sheetWrap) closeSheet(); });
-addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (!sheetWrap.hidden) closeSheet(); else if (doodling) setDoodle(false); } });
+addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (lightbox && !lightbox.hidden) return; if (!sheetWrap.hidden) closeSheet(); else if (doodling) setDoodle(false); } });
 
 // ------------------------------------------------------------ CV mode
 function buildCV() {
@@ -1431,4 +1431,41 @@ document.addEventListener('click', (e) => {
   const i = b.parentElement.querySelector('input'); const show = i.type === 'password';
   i.type = show ? 'text' : 'password'; b.setAttribute('aria-pressed', String(show)); b.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
   b.classList.toggle('on', show); i.focus();
+});
+
+// Lightbox: click a gallery image (plain versions) to see it big; arrows flip through that gallery.
+let lightbox = null, lbList = [], lbAt = 0;
+function lbShow(i) {
+  lbAt = (i + lbList.length) % lbList.length;
+  const img = $('img', lightbox); img.src = lbList[lbAt]; img.alt = '';
+  $('.lb-count', lightbox).textContent = lbList.length > 1 ? `${lbAt + 1} / ${lbList.length}` : '';
+  $$('.lb-nav', lightbox).forEach((b) => { b.hidden = lbList.length < 2; });
+}
+function lbOpen(list, i) {
+  if (!lightbox) {
+    lightbox = document.createElement('div');
+    lightbox.className = 'lightbox'; lightbox.hidden = true;
+    lightbox.setAttribute('role', 'dialog'); lightbox.setAttribute('aria-modal', 'true'); lightbox.setAttribute('aria-label', 'Image viewer');
+    lightbox.innerHTML = '<img alt=""><button type="button" class="lb-close" aria-label="Close">✕</button><button type="button" class="lb-nav lb-prev" aria-label="Previous image">‹</button><button type="button" class="lb-nav lb-next" aria-label="Next image">›</button><span class="lb-count"></span>';
+    document.body.appendChild(lightbox);
+    lightbox.addEventListener('click', (e) => {
+      if (e.target.closest('.lb-prev')) return lbShow(lbAt - 1);
+      if (e.target.closest('.lb-next')) return lbShow(lbAt + 1);
+      if (e.target.tagName !== 'IMG') lbClose();
+    });
+  }
+  lbList = list; lightbox.hidden = false; lbShow(i); $('.lb-close', lightbox).focus();
+}
+function lbClose() { if (lightbox) lightbox.hidden = true; }
+addEventListener('keydown', (e) => {
+  if (!lightbox || lightbox.hidden) return;
+  if (e.key === 'Escape') { e.stopPropagation(); lbClose(); }
+  else if (e.key === 'ArrowLeft') lbShow(lbAt - 1);
+  else if (e.key === 'ArrowRight') lbShow(lbAt + 1);
+}, true);
+document.addEventListener('click', (e) => {
+  if (!PLAIN) return;
+  const img = e.target.closest('.sheet .gallery .g img'); if (!img) return;
+  const all = [...img.closest('.gallery').querySelectorAll('.g img')];
+  lbOpen(all.map((x) => x.currentSrc || x.src), all.indexOf(img));
 });

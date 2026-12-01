@@ -95,7 +95,7 @@ export const projects = [
     title: 'Appetite',
     kind: 'AI short film',
     role: 'Director',
-    year: '',
+    year: '2026',
     motif: '🎬',
     img: 'assets/img/appetite.jpg',
     video: 'https://www.youtube.com/watch?v=BfQ9TdJdbeg',
@@ -180,7 +180,7 @@ export const projects = [
   },
   {
     id: 'hd-draw', page: 'tools', also: ['studio'],
-    tags: ['Product design · Management'],
+    tags: ['Product design'],
     title: 'Brushest',
     kind: 'iPad drawing + animation app · Apple Pencil · Indaga Studios',
     role: 'Product design + build',
@@ -226,8 +226,8 @@ export const projects = [
     sections: [
       {
         h: 'Creative & art direction',
-        text: 'I led the project across experience design and art direction, working with cross-functional teams on everything the game needed, from narrative design and technical implementation to stakeholder engagement and strategy. I led the creative and artistic vision of the game, from concept art and briefs to designing and maintaining the art bible and organizing the team. I set high-quality standards for asset production, kept the team on schedule, and set the direction and artistic mood of the experience. With our artists, designers and tech artists, I chose the visual direction from the first concept, where I drew the characters myself, to the final iteration, where I directed the in-house art team and international contractors.',
-        note: 'Character concepts by me. Final art by Brenda Barrueta (Lead Artist), Satoshi Waku (UX/UI) and Yoshi Capurro (Technical Artist).',
+        text: 'I led the project across experience design and art direction, working with cross-functional teams on everything the game needed, from narrative design and technical implementation to stakeholder engagement and strategy. I led the creative and artistic vision of the game, from concept art and briefs to designing and maintaining the art bible and organizing the team. I set high-quality standards for asset production, kept the team on schedule, and set the direction and artistic mood of the experience. With our artists, designers and tech artists, I chose the visual direction from the first concept to the final iteration, leading the in-house art team and international contractors who created the characters and the world.',
+        note: 'Art by Brenda Barrueta (Lead Artist), Satoshi Waku (UX/UI) and Yoshi Capurro (Technical Artist), under my creative direction.',
       },
       {
         h: 'Character style & camera',
@@ -476,11 +476,11 @@ export const projects = [
     id: 'mario-vargas-llosa', page: 'comics',
     title: 'Mario. El universo Vargas Llosa',
     kind: 'Comic · Reservoir Books, Penguin Random House',
-    role: 'Comic artist & art direction · one of four artists',
+    role: 'Comic artist · chapter 3 · one of four artists',
     year: '2019',
     motif: '📚',
     facts: ['Finalist, Best illustrated book or comic, Premios Luces 2019 (El Comercio)', 'ISBN 9786124267123'],
-    blurb: 'A comic about the life and novels of Mario Vargas Llosa, written by Carlos Enrique Freyre and drawn by four artists: Jesús Castro, Domenica Pagano, Omar Carrillo and me. I organized the three other comic artists through production, building an art style that felt shared yet let each one stay unique. I also did the layout, inking and coloring of the third chapter.',
+    blurb: 'A comic about the life and novels of Mario Vargas Llosa, written by Carlos Enrique Freyre and drawn by four artists: Jesús Castro, Domenica Pagano, Omar Carrillo and me. I drew the third chapter: layout, inking and coloring.',
     todo: 'add the cover or a page',
   },
   {
@@ -598,7 +598,7 @@ export const projects = [
 // (comics fairs like TCAF ask for recent + forthcoming).
 export const publications = [
   { type: 'editorial', format: 'print', year: '2021', title: 'Rosa Cuchillo. La novela gráfica', publisher: 'Random Cómics, Penguin Random House', role: 'Penciler, main comic artist & art direction · story by Óscar Colchado', isbn: '9786124827327' },
-  { type: 'editorial', format: 'print', year: '2019', title: 'Mario. El universo Vargas Llosa', publisher: 'Reservoir Books, Penguin Random House', role: 'Comic artist (chapter 3) & art direction, one of four artists · script by Carlos Enrique Freyre', isbn: '9786124267123' },
+  { type: 'editorial', format: 'print', year: '2019', title: 'Mario. El universo Vargas Llosa', publisher: 'Reservoir Books, Penguin Random House', role: 'Comic artist (chapter 3), one of four artists · script by Carlos Enrique Freyre', isbn: '9786124267123' },
   { type: 'self', format: 'manga, B5, ~48 pages, print', year: '2027', forthcoming: true, fair: true, title: 'DISTORTION', role: 'Writer & artist' },
   { type: 'self', format: 'interchangeable story cards, print', year: '2027', forthcoming: true, fair: true, title: 'The Infinity Zine', role: '30 connected ink illustrations: readers arrange the cards to build their own story · 5 × 5 in cards, full layout 25 × 30 in' },
   { type: 'self', format: 'sketchbook zines, 3 volumes, digest 5.5 × 8.5 in', year: '2027', forthcoming: true, fair: true, title: 'Loose Lines', role: 'Artist' },
@@ -809,10 +809,10 @@ export const lenses = {
     ],
     pages: [['films', [1, 0]], ['comics', [2, 0]], ['games', [1, 1]], ['studio', [2, 1]], ['tools', [0, 1]], ['awards', [-1, 0]], ['about', [-1, 1]]],
     projects: ['aota', 'appetite', 'behind', 'trash-squad', 'strands', 'awwm', 'mod', 'rosa-cuchillo', 'mario-vargas-llosa', 'distortion', 'illus', 'calling', 'cusco', 'kadabra', 'fusewave', 'azoove', 'thrive-table', 'indaga', 'hd-web', 'hd-draw', 'ganttier'],
-    override: { 'hd-draw': { also: [] }, aota: { dev: true }, strands: { dev: true }, awwm: { dev: true } }, // Brushest only under tools; round in-development badge on the shows
+    override: { 'hd-draw': { also: [] }, aota: { dev: true }, strands: { dev: true }, awwm: { dev: true }, behind: { also: ['games'] } }, // Brushest only under tools; round in-development badge on the shows
     titles: {
       films: { title: 'AI animation', note: 'what I direct now' },
-      comics: { title: 'comics & my art', note: 'by hand, always' },
+      comics: { title: 'comics & my art', note: 'by hand, always', roles: null }, // no 'what I do' card
       studio: { title: 'leadership', note: 'art lead, creative director, founder', listLabel: 'roles I led',
         list: [
           ['Founder, Creative Director & Producer · Indaga Studios', 'my own studio, Lima then Toronto · ran a two-year production with an 11-person team'],
@@ -823,7 +823,12 @@ export const lenses = {
           ['Art Lead · Trash Squad', 'visual development, character design and storyboards · guided the production team'],
         ] },
       tools: { title: 'AI & tools I build', note: 'because the right tool did not exist' },
-      games: { order: ['calling', 'cusco', 'kadabra', 'thrive-table', 'azoove', 'fusewave'] }, // Fusewave last
+      games: { order: ['calling', 'cusco', 'kadabra', 'behind', 'thrive-table', 'azoove', 'fusewave'] }, // Fusewave last
     },
   },
 };
+
+// The general page reuses the comics upgrades made for the manga page (covers, spreads, pages, more art).
+for (const k of ['rosa-cuchillo', 'mario-vargas-llosa', 'distortion', 'illus']) lenses.general.override[k] = lenses['manga-publications'].override[k];
+lenses.general.override.mod = { gallery: lenses['manga-publications'].override.mod.gallery };
+lenses.general.override.distortion = { ...lenses.general.override.distortion, also: [] }; // already on comics here
