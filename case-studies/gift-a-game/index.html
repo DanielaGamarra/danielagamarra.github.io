@@ -127,7 +127,7 @@ marker path { fill: var(--ink) !important; }
 code { font: 13.5px var(--mono); background: var(--paper-2); padding: 0 4px; border-radius: 3px; }
 .credits { border-top: 1.5px solid var(--ink); margin-top: 72px; padding-top: 24px; font: 13px/1.7 var(--mono); color: var(--ink-2); display: flex; flex-wrap: wrap; gap: 8px 40px; }
 .credits b { color: var(--ink); font-weight: 800; }
-.doodle { position: absolute; pointer-events: none; overflow: visible; }
+.doodle { display: none; position: absolute; pointer-events: none; overflow: visible; } /* no pencil doodles on case studies */
 .doodle path { fill: none; stroke: var(--pencil); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 @media (max-width: 800px) { .doodle { display: none; } .sheet { transform: none; } }
 
