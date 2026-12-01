@@ -241,7 +241,7 @@ export const projects = [
       {
         h: 'Character style & camera',
         text: 'I developed and kept the character style consistent with the artists across every in-game character, with close attention to asset sizes, style and color palette. I also worked with the artists to polish the camera angle, giving the game its own immersive look and feel.',
-        note: 'Character sheets, props and scale charts by Brenda Barrueta, under my art direction.',
+        note: 'Character sheets, props and scale charts by Brenda Barrueta (Lead Artist), under my art direction.',
         gallery: ['assets/img/calling/char-lineup.jpg', 'assets/img/calling/char-turnaround.jpg', { src: 'assets/img/calling/scale-chart.jpg', wide: true }, 'assets/img/calling/props-plants.jpg', 'assets/img/calling/camera.jpg'],
       },
       {
