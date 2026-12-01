@@ -286,6 +286,10 @@ export const projects = [
     team: [{ name: 'Rija Kamran', role: 'Art' }, { name: 'Javier Fernandez (Monkey)', role: 'Game design' }, { name: 'Paula Valverde', role: 'Project manager' }],
     sections: [
       {
+        h: 'The story I wrote',
+        text: "Fusewave happens in Deepbop, a silent little city of anthropomorphic animals built on the ruins of a lost human civilization. Nobody knows how the old world ended, but everyone believes electric sound caused it, so electronic music is forbidden and the ruins outside town are off limits. Our hero is a curious, lonely kid with a creative urge, named after wabi-sabi and kintsugi: accepting the broken parts and making something new from them. In his archaeologist grandma's things he finds the Fuser, an old recorder, and hears electronic music for the first time. The device pings like a sonar and leads him to an abandoned mall in the old city, where he meets Dbop, a quirky little robot who wants to bring his friends back to life. Only the Fuser can find the dormant radio towers and play the songs that wake them up, so together they sample the world, mix their own music and bring sound and connection back to the city, while uncovering what really happened to the humans.",
+      },
+      {
         h: 'The world',
         gallery: [{ src: 'assets/img/fusewave/art-headphones.jpg', wide: true }, 'assets/img/fusewave/art-mall.jpg', 'assets/img/fusewave/art-dome.jpg', 'assets/img/fusewave/hero-art.jpg'],
         note: 'Art by Rija Kamran.',
