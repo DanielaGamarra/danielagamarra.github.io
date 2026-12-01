@@ -150,8 +150,8 @@ export const projects = [
     year: '2018',
     motif: '🚀',
     img: 'assets/img/trash-squad/key-art.jpg',
-    blurb: 'I led the visual development of the project: key concept art, character design and storyboards. I also guided the production team to keep the style and quality consistent. The project reached the semifinals of an international contest after being pitched to Cartoon Network executives and artists from the acclaimed show Steven Universe.',
-    facts: ['Semifinalist in an international contest', 'Pitched to Cartoon Network executives and Steven Universe artists'],
+    blurb: 'I led the visual development of the project: key concept art, character design and storyboards. I also guided the production team to keep the style and quality consistent. The project reached the semifinals of Pitch Me the Future, an international contest, after being pitched to Cartoon Network executives and artists from the acclaimed show Steven Universe.',
+    facts: ['Semifinalist in Pitch Me the Future, an international contest', 'Pitched to Cartoon Network executives and Steven Universe artists'],
     sections: [
       {
         h: 'Key concept art',
@@ -825,7 +825,7 @@ export const lenses = {
     ],
     pages: [['games', [1, 0]], ['comics', [2, 0]], ['films', [1, 1]], ['studio', [2, 1]], ['tools', [0, 1]], ['awards', [-1, 0]], ['about', [-1, 1]]], // games, comics, AI animation first
     projects: ['aota', 'appetite', 'behind', 'trash-squad', 'strands', 'awwm', 'mod', 'rosa-cuchillo', 'mario-vargas-llosa', 'distortion', 'illus', 'calling', 'cusco', 'kadabra', 'fusewave', 'azoove', 'thrive-table', 'indaga', 'giftagame', 'hd-web', 'hd-draw', 'ganttier', 'infinity-zine', 'loose-lines', 'short-comics'],
-    override: { 'hd-draw': { also: [] }, aota: { dev: true }, strands: { dev: true }, awwm: { dev: true }, behind: { also: ['games'] }, giftagame: { also: [] } },
+    override: { 'hd-draw': { also: [] }, aota: { dev: true }, strands: { dev: true }, awwm: { dev: true }, behind: { also: ['games'], tags: [] }, giftagame: { also: [] } },
     move: { giftagame: 'studio' }, // Brushest only under tools; round in-development badge on the shows
     titles: {
       films: { title: 'animation & AI animation', note: 'what I direct now' },
