@@ -796,7 +796,7 @@ export const lenses = {
     coverArt: [
       ['assets/img/appetite.jpg', 'appetite', 'Appetite, AI short film still', 1.778],
       ['assets/img/mod-machine-of-dreams.jpg', 'mod', 'MOD · Machine of Dreams webtoon', 1],
-      ['assets/img/behind-the-seat-strip.jpg', 'behind', 'Behind the Seat, ASCII animation', 1.7],
+      ['assets/img/behind-the-seat-strip.jpg', 'behind', 'Behind the Seat, ASCII animation', 1.406],
       ['assets/img/the-calling.jpg', 'calling', 'The Calling game', 1.778],
     ],
     hero: "I'm a creative director and visual storyteller, with work across comics, video games and AI animation. More than ten years of drawing stories and leading art teams: graphic novels with Penguin Random House, games like The Calling and Escuela Kadabra, and now AI films and shows like All of the Above, made with a human-first pipeline. This is my digibook, a digital sketchbook. Flip through the pages, or doodle in the margins.",
