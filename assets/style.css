@@ -645,3 +645,14 @@ body.flow .sheet .sheet-motif.has-media { width: 120px; height: 96px; top: 20px;
 .lightbox .lb-next { right: 18px; top: 50%; transform: translateY(-50%); font-size: 30px; }
 .lightbox .lb-nav[hidden] { display: none; }
 .lightbox .lb-count { position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); color: #f4f1e8; font: 13px var(--mono); opacity: .7; }
+/* cover art as a collage in the top-right of the cover (general) */
+.cover-head.has-collage .cover-hola .h { font-size: 78px; }
+.cover-head.has-collage .cover-hola .n { font-size: 34px; }
+.cover-art.top { position: absolute; right: 0; top: 50%; transform: translateY(-50%); width: 31%; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; align-items: center; z-index: 1; }
+.cover-art.top button { height: auto; }
+@media (max-width: 760px) { .cover-art.top { position: static; transform: none; width: auto; margin: 22px 0 26px; } .cover-head.has-collage .cover-hola .h { font-size: inherit; } }
+body.flow .cover-art.top { position: static; transform: none; width: auto; margin: 22px 0 26px; }
+/* plain versions: photo galleries stack like Pinterest (no gaps); special galleries keep their own grids */
+.plain .sheet .gallery:not(:has(img[src*="/sticker-"])):not(:has(img[src*="/print-"])):not(:has(img[src*="/infinity-0"])):not(:has(img[src*="-spread"])):not(:has(img[src*="mod-phones"])) { display: block; columns: 3 200px; column-gap: 12px; }
+.plain .sheet .gallery:not(:has(img[src*="/sticker-"])):not(:has(img[src*="/print-"])):not(:has(img[src*="/infinity-0"])):not(:has(img[src*="-spread"])):not(:has(img[src*="mod-phones"])) .g { break-inside: avoid; margin: 0 0 12px; }
+.plain .sheet .gallery:not(:has(img[src*="/sticker-"])):not(:has(img[src*="/print-"])):not(:has(img[src*="/infinity-0"])):not(:has(img[src*="-spread"])):not(:has(img[src*="mod-phones"])) .g.wide { column-span: all; }

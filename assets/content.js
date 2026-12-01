@@ -87,8 +87,14 @@ export const projects = [
     motif: '🐺',
     tagline: 'Queer supernatural romance meets summer camp comedy (imagine Hilda x Feel Good).',
     blurb: 'A skittish wolf-girl spends the summer as a camp counselor, making a list of everything she\'s always wanted. The list gets a lot shorter when she meets a girl from another planet.',
-    facts: ['Format: 60 × 60-second vertical episodes', 'Characters: Hira, April, Gust and the forest spirits', 'Setting: Golden Crow Camp'],
-    todo: 'add character art + animation tests',
+    img: 'assets/img/aota/aota-key.jpg', pos: '50% 40%',
+    facts: ['Format: 60 × 60-second vertical episodes, a cozy queer microdrama', 'Characters: Hira, April, Gust and the forest spirits', 'Setting: Golden Crow Camp, inspired by the BC coast', 'Done: world, characters, art direction, animation tests, season arc and all 60 episodes outlined'],
+    sections: [
+      { h: 'Golden Crow Camp', text: 'Golden Crow looks like an ordinary summer camp, one small ferry from the city. But the forest around it is full of nature spirits that hide from human eyes, and the counselors keeping the summer "normal" are secretly a werewolf, an alien and a ghost.', gallery: ['assets/img/aota/golden-crow-camp.jpg', 'assets/img/aota/forest-spirits.jpg'] },
+      { h: 'The characters', text: 'Hira, a wolf girl in a quarter-life crisis who starts a "stupid manifestation list". April, an alien who came to see the dinosaurs and landed a few million years too late. Gust, a ghost from the early 1900s who has to do enough good deeds to move on, and roasts every bad choice Hira makes. Plus the camp crew and the forest spirits who prank the counselors.', gallery: ['assets/img/aota/hira.jpg', 'assets/img/aota/april.jpg', 'assets/img/aota/gust.jpg', { src: 'assets/img/aota/camp-crew.jpg', wide: true }] },
+      { h: 'Art direction & animation tests', text: 'A reduced color palette: western comic art style meets comedy anime. Romance anime with some beautiful scenes, but mostly funny, low-stakes ones.', gallery: ['assets/img/aota/hira-test-flowers.jpg', 'assets/img/aota/hira-test-wink.jpg', 'assets/img/aota/wolf-test.jpg', 'assets/img/aota/aota-poster.jpg'] },
+      { h: 'Human first, human last', text: 'An AI-assisted pipeline where people make every creative and quality call, and AI does the heavy lifting in between. The show is inspired by my own story: four years in Vancouver, dating and healing, turned into comedy.' },
+    ],
   },
   {
     id: 'appetite', page: 'films',
@@ -121,6 +127,7 @@ export const projects = [
     role: 'Creator',
     year: '',
     motif: '🧬',
+    img: 'assets/img/aota/strands-poster.jpg', pos: '50% 30%',
     blurb: 'A sci-fi war drama in development.',
     todo: 'confirm it is OK to show + 1 image',
   },
@@ -131,6 +138,7 @@ export const projects = [
     role: 'Creator',
     year: '',
     motif: '🔥',
+    img: 'assets/img/aota/awwm-poster.jpg', pos: '50% 35%',
     blurb: 'A fantasy romance in development.',
     todo: 'confirm it is OK to show + 1 image',
   },
@@ -168,7 +176,7 @@ export const projects = [
     id: 'hd-web', page: 'tools', featured: true,
     tags: ['Product design · Management'],
     title: 'Hybrid Dreams',
-    kind: 'Writing + worldbuilding studio · web',
+    kind: 'Writing + worldbuilding studio · web · Indaga Studios',
     role: 'Founder · product design + build',
     year: '2025',
     motif: '🌙',
@@ -569,7 +577,7 @@ export const projects = [
     role: 'Founder, Creative Director & Producer',
     year: '2021–now',
     motif: '⭐',
-    blurb: 'My own studio. Interactive experiences about 2SLGBTQ+ inclusion, mental health and career guidance; then original IP and AI-assisted animation. I ran a two-year production with an 11-person team, vendors across time zones, budgets, briefs and the art bible.',
+    blurb: 'My studio and personal innovation hub for bigger projects. It started with interactive experiences about 2SLGBTQ+ inclusion, mental health and career guidance (The Calling, Cusco Paradox, Empathy Hearts), and now holds my original IP, AI-assisted animation and the tools I build (Hybrid Dreams, Brushest, Ganttier). I ran a two-year production with an 11-person team, vendors across time zones, budgets, briefs and the art bible.',
   },
   {
     id: 'creator', page: 'studio',
@@ -793,6 +801,7 @@ export const lenses = {
     title: 'General', role: 'Creative Director & Visual Storyteller',
     tagline: 'Work across comics, video games and AI animation.',
     open: 'open to AI animation, art direction + game art roles',
+    coverArtTop: true, // the art sits as a collage top-right of the cover
     coverArt: [
       ['assets/img/appetite.jpg', 'appetite', 'Appetite, AI short film still', 1.778],
       ['assets/img/mod-machine-of-dreams.jpg', 'mod', 'MOD · Machine of Dreams webtoon', 1],
@@ -807,13 +816,14 @@ export const lenses = {
       { n: '2', label: 'graphic novels with Penguin Random House' },
       { n: '50k + 10k', label: 'on TikTok + Instagram' },
     ],
-    pages: [['films', [1, 0]], ['comics', [2, 0]], ['games', [1, 1]], ['studio', [2, 1]], ['tools', [0, 1]], ['awards', [-1, 0]], ['about', [-1, 1]]],
-    projects: ['aota', 'appetite', 'behind', 'trash-squad', 'strands', 'awwm', 'mod', 'rosa-cuchillo', 'mario-vargas-llosa', 'distortion', 'illus', 'calling', 'cusco', 'kadabra', 'fusewave', 'azoove', 'thrive-table', 'indaga', 'hd-web', 'hd-draw', 'ganttier'],
-    override: { 'hd-draw': { also: [] }, aota: { dev: true }, strands: { dev: true }, awwm: { dev: true }, behind: { also: ['games'] } }, // Brushest only under tools; round in-development badge on the shows
+    pages: [['games', [1, 0]], ['comics', [2, 0]], ['films', [1, 1]], ['studio', [2, 1]], ['tools', [0, 1]], ['awards', [-1, 0]], ['about', [-1, 1]]], // games, comics, AI animation first
+    projects: ['aota', 'appetite', 'behind', 'trash-squad', 'strands', 'awwm', 'mod', 'rosa-cuchillo', 'mario-vargas-llosa', 'distortion', 'illus', 'calling', 'cusco', 'kadabra', 'fusewave', 'azoove', 'thrive-table', 'indaga', 'giftagame', 'hd-web', 'hd-draw', 'ganttier', 'infinity-zine', 'loose-lines', 'short-comics'],
+    override: { 'hd-draw': { also: [] }, aota: { dev: true }, strands: { dev: true }, awwm: { dev: true }, behind: { also: ['games'] }, giftagame: { also: [] } },
+    move: { 'trash-squad': 'studio', giftagame: 'studio' }, // not AI: sits with the leadership roles // Brushest only under tools; round in-development badge on the shows
     titles: {
       films: { title: 'AI animation', note: 'what I direct now' },
       comics: { title: 'comics & my art', note: 'by hand, always', roles: null }, // no 'what I do' card
-      studio: { title: 'leadership', note: 'art lead, creative director, founder', listLabel: 'roles I led',
+      studio: { title: 'leadership & entrepreneurship', note: 'art lead, creative director, founder', order: ['indaga', 'giftagame', 'trash-squad'], listLabel: 'roles I led',
         list: [
           ['Founder, Creative Director & Producer · Indaga Studios', 'my own studio, Lima then Toronto · ran a two-year production with an 11-person team'],
           ['Creative Director & Producer · The Calling', 'interactive experience for career guidance · Indaga Studios + M.O.V.E., 2021 to 2025'],
@@ -832,3 +842,4 @@ export const lenses = {
 for (const k of ['rosa-cuchillo', 'mario-vargas-llosa', 'distortion', 'illus']) lenses.general.override[k] = lenses['manga-publications'].override[k];
 lenses.general.override.mod = { gallery: lenses['manga-publications'].override.mod.gallery };
 lenses.general.override.distortion = { ...lenses.general.override.distortion, also: [] }; // already on comics here
+lenses.general.extraProjects = lenses['manga-publications'].extraProjects.filter((p) => ['infinity-zine', 'loose-lines', 'short-comics'].includes(p.id)).map((p) => ({ ...p, page: 'comics', also: [] }));

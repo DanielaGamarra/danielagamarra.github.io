@@ -503,14 +503,16 @@ function buildCover() {
   el._at = [0, 0]; el._rot = -0.4; el._w = 1180;
   const body = $('.page-body', el);
   const [first, ...rest] = C.site.role.split(', ');
+  const coverArtHtml = (top) => (LENS && LENS.coverArt ? `<div class="cover-art${top ? ' top' : ''}"${!top && LENS.coverArt.every((x) => x[3]) ? ` style="--cols:${LENS.coverArt.map((x) => x[3] + 'fr').join(' ')}"` : ''}>${LENS.coverArt.map(([src, pid, alt, ratio]) => `<button type="button" data-open="${esc(pid)}" aria-label="Open ${esc(alt)}"${ratio ? ` class="whole" style="aspect-ratio:${ratio}"` : ''}><img src="${esc(thumbOf(src))}" alt="${esc(alt)}"></button>`).join('')}</div>` : '');
   body.innerHTML = `
     <h1 class="sr-only" style="position:absolute;left:-9999px">${esc(C.site.fullName)} (${esc(C.site.name)}) · ${esc(C.site.role)}</h1>
-    <div class="cover-head">
+    <div class="cover-head${LENS && LENS.coverArtTop ? ' has-collage' : ''}">
       <canvas class="ascii-name" aria-hidden="true"></canvas>
       <p class="cover-hola"><span class="h">Hola, I'm ${esc(C.site.name)}</span><span class="n">(${esc(C.site.fullName)})</span></p>
+      ${LENS && LENS.coverArtTop ? coverArtHtml(true) : ''}
     </div>
     <div class="cover-role"><span class="r"><em>${esc(C.site.role)}</em></span><span class="loc">📍 ${esc(C.site.location)}</span></div>
-    ${LENS && LENS.coverArt ? `<div class="cover-art"${LENS.coverArt.every((x) => x[3]) ? ` style="--cols:${LENS.coverArt.map((x) => x[3] + 'fr').join(' ')}"` : ''}>${LENS.coverArt.map(([src, pid, alt, ratio]) => `<button type="button" data-open="${esc(pid)}" aria-label="Open ${esc(alt)}"${ratio ? ` class="whole" style="aspect-ratio:${ratio}"` : ''}><img src="${esc(thumbOf(src))}" alt="${esc(alt)}"></button>`).join('')}</div>` : ''}
+    ${LENS && !LENS.coverArtTop ? coverArtHtml(false) : ''}
     <div class="flow" aria-label="${esc(C.site.hero)}">
       <div class="cat" role="img" aria-label="Berlin the cat, draggable">
         <svg viewBox="0 0 200 180" aria-hidden="true">
